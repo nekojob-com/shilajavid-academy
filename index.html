@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shila Javid video lessons</title>
+<meta name="claude:search" content="A trilingual (English, Arabic, Hindi) website selling Fashion Brows microblading video lessons one by one. Visitors switch language, browse lesson cards with price and duration, see before-and-after brow results, and tap a button that opens WhatsApp with a ready order message to pay. Charcoal and dusty-rose beauty-academy look with teaching photos. Like an online course shop for a brow artist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&family=Hind:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegant beauty academy; confident, calm, feminine, few colours.
+   IDEA: the brand's SHJ monogram card — charcoal and dusty rose, thin geometric letters.
+   PICTURE: Shila teaching at the easel in an arched frame, with real before/after work around it.
+   COLOUR and TYPE: charcoal #242424, dusty rose #c9a3a0, gold #c8a45a; Jost light / Tajawal / Hind.
+   LAYOUT: nav, hero with stats, lessons grid, results, 3 steps, about, FAQ, WhatsApp footer. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f4,#141212);--ink:light-dark(#242424,#f1e8e6);--mut:light-dark(#6b5f5d,#b7a7a4);--char:#242424;--rose:#c9a3a0;--blush:light-dark(#f2e3e0,#1f1a1a);--gold:#c8a45a;--line:light-dark(#e8d8d4,#332b2a);--card:light-dark(#fff,#1b1818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+:lang(ar) body,:lang(ar) button{font-family:Tajawal,Jost,sans-serif}
+:lang(hi) body,:lang(hi) button{font-family:Hind,Jost,sans-serif}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0;font-weight:400}
+h2{font-size:clamp(30px,4vw,44px);font-weight:300}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+img{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;border:0;cursor:pointer;font-size:16px;white-space:nowrap}
+.btn.wa{background:var(--rose);color:#241a19}
+.btn.wa:hover{background:#d8b4b0}
+.btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff80}
+.btn:focus-visible,.lang button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lead{color:var(--mut);max-width:38em;margin:12px 0 0}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padding:10px max(5vw,16px)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:1180px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.logo img{width:44px;height:44px;border-radius:50%}
+.logo b{font-weight:400;letter-spacing:.02em;font-size:18px;display:block;line-height:1.1}
+.logo small{color:var(--rose);font-size:12px;letter-spacing:.12em}
+.links{display:flex;gap:22px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:inherit;opacity:.8;font-size:15px}
+.links a:hover{opacity:1;color:var(--rose)}
+.lang{display:flex;border:1px solid #ffffff2e;border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#f3e6e3;min-height:38px;min-width:54px;padding:0 12px;border-radius:999px;cursor:pointer;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--rose);color:#241a19}
+.lang button[data-l=ar]{font-family:Tajawal,sans-serif}.lang button[data-l=hi]{font-family:Hind,sans-serif}
+@media(max-width:760px){.links{display:none}.lang{margin-inline-start:auto}.logo b{font-size:16px}}
+</style>
+<header>
+  <nav class="nav">
+    <a class="logo" href="#top"><img src="logo.jpg" alt="SHJ"><span><b data-t="brand">Shila Javid</b><small>Dr.eyebrow</small></span></a>
+    <div class="links">
+      <a href="#videos" data-t="nVideos">Videos</a>
+      <a href="#results" data-t="nResults">Results</a>
+      <a href="#about" data-t="nAbout">About</a>
+      <a href="#faq" data-t="nFaq">FAQ</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="en" aria-pressed="true">EN</button>
+      <button data-l="ar" aria-pressed="false">عربي</button>
+      <button data-l="hi" aria-pressed="false">हिंदी</button>
+    </div>
+  </nav>
+</header>
+
+<style>
+.hero{background:var(--char);color:#f3e6e3;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:300}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero p{font-size:18px;opacity:.85;max-width:32em;margin:20px 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:clamp(20px,4vw,44px);margin-top:40px;padding-top:26px;border-top:1px solid #ffffff22;flex-wrap:wrap}
+.stats b{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:300;color:var(--rose);line-height:1}
+.stats span{font-size:14px;opacity:.75}
+.frame{position:relative;justify-self:center;width:min(400px,100%)}
+.arch{aspect-ratio:3/4;border-radius:200px 200px 24px 24px;overflow:hidden;border:1px solid #c9a3a066;padding:10px}
+.arch img{width:100%;height:100%;object-fit:cover;border-radius:190px 190px 16px 16px}
+.mini{position:absolute;inset-inline-start:-34px;bottom:34px;width:46%;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px #0008;border:3px solid var(--char)}
+.mini img{aspect-ratio:1;object-fit:cover}
+.seal{position:absolute;inset-inline-end:-14px;top:24px;width:92px;height:92px;border-radius:50%;background:var(--rose);color:#241a19;display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.2;padding:10px;animation:spin 18s linear infinite}
+.seal b{font-size:22px;display:block;font-weight:500}
+@keyframes spin{50%{transform:rotate(8deg)}}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}.frame{width:min(320px,82%);margin-top:10px}.mini{inset-inline-start:-18px}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <h1 data-t="hTitle">Learn Fashion Brows from the artist who created it</h1>
+      <p data-t="hSub">Online microblading lessons by Shila Javid. Buy each video on its own and pay on WhatsApp.</p>
+      <div class="ctas">
+        <a class="btn wa" href="#videos" data-t="hCta">See the videos</a>
+        <a class="btn ghost wa-link" href="#" target="_blank" rel="noopener" data-t="hChat">Chat on WhatsApp</a>
+      </div>
+      <div class="stats">
+        <div><b>10+</b><span data-t="st1">years of experience</span></div>
+        <div><b>130</b><span data-t="st2">workshops</span></div>
+        <div><b>2,000+</b><span data-t="st3">students</span></div>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="arch"><img src="teach1.jpg" alt="Shila Javid teaching brow mapping at an easel"></div>
+      <div class="mini"><img src="ba4.jpg" alt="Before and after microblading" style="object-position:center 70%"></div>
+      <div class="seal"><span><b>SHJ</b>Fashion Brows</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px;margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden;background:var(--char)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#24242400,#242424cc);z-index:1}
+.thumb .n{position:absolute;inset-inline-start:16px;bottom:4px;font-size:64px;font-weight:300;line-height:1;color:var(--rose);z-index:2}
+.thumb .play{width:58px;height:58px;border-radius:50%;background:#fbf6f4e6;display:grid;place-items:center;z-index:2}
+.thumb .play::after{content:"";border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent var(--char);margin-inline-start:4px}
+:dir(rtl) .thumb .play::after{transform:scaleX(-1)}
+.thumb .dur{position:absolute;inset-inline-end:12px;top:12px;background:#242424cc;color:#fff;padding:2px 12px;border-radius:999px;font-size:13px;white-space:nowrap;z-index:2}
+.cbody{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cbody h3{font-size:21px;font-weight:500}
+.cbody p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.price{font-size:22px;font-weight:500;white-space:nowrap}
+.buy .btn{min-height:44px;padding:0 18px;font-size:15px}
+</style>
+<section class="band" id="videos">
+  <div class="wrap">
+    <h2 data-t="vTitle">Video lessons</h2>
+    <p class="lead" data-t="vSub">Pick only what you need. Each lesson is a separate purchase.</p>
+    <p class="note" data-t="sample">Prices, durations and WhatsApp number are samples. Replace them with the real ones.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+#results{background:var(--char);color:#f3e6e3}
+#results .lead{color:#d7c6c3}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:12px}
+.gal figure{margin:0;flex:0 0 min(78%,340px);scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid #c9a3a044}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover}
+.gnav{display:flex;gap:10px;margin-top:14px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid #c9a3a088;background:none;color:var(--rose);font-size:20px;cursor:pointer}
+:dir(rtl) .gnav button{transform:scaleX(-1)}
+</style>
+<section class="band" id="results">
+  <div class="wrap">
+    <h2 data-t="rTitle">Real results</h2>
+    <p class="lead" data-t="rSub">Before, after and healed: work by Shila Javid.</p>
+    <div class="gal" id="gal">
+      <figure><img src="ba3.jpg" alt="Before, after and healed microblading" loading="lazy"></figure>
+      <figure><img src="ba4.jpg" alt="Before and after microblading" loading="lazy"></figure>
+      <figure><img src="ba1.jpg" alt="Before and after microblading" loading="lazy"></figure>
+      <figure><img src="ba5.jpg" alt="Before and after microblading" loading="lazy"></figure>
+      <figure><img src="ba2.jpg" alt="Before and after microblading" loading="lazy" style="object-position:center 60%"></figure>
+    </div>
+    <div class="gnav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.step{background:var(--card);border-radius:22px;padding:26px;border:1px solid var(--line)}
+.step b{width:46px;height:46px;border-radius:50%;border:1px solid var(--rose);color:var(--rose);display:grid;place-items:center;font-size:20px;font-weight:400;margin-bottom:16px}
+.step h3{font-size:21px;font-weight:500;margin-bottom:6px}
+.step p{margin:0;color:var(--mut)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how">
+  <div class="wrap">
+    <h2 data-t="sTitle">How buying works</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3 data-t="s1h">Choose a video</h3><p data-t="s1p">Browse the lessons and tap Buy on the one you want.</p></div>
+      <div class="step"><b>2</b><h3 data-t="s2h">Pay on WhatsApp</h3><p data-t="s2p">WhatsApp opens with the video name already written. Send it and we reply with the payment details.</p></div>
+      <div class="step"><b>3</b><h3 data-t="s3h">Watch and learn</h3><p data-t="s3p">After payment, you receive your private video link in the same chat.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#about{background:var(--blush)}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about figure{margin:0}
+.about figure img{border-radius:22px;width:100%}
+.about figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.about p{color:var(--mut);font-size:17px}
+.ig{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ig a{border:1px solid var(--rose);border-radius:999px;padding:8px 16px;text-decoration:none;color:inherit;font-size:15px;direction:ltr}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <figure><img src="group2.jpg" alt="Shila Javid with academy graduates holding certificates" loading="lazy"><figcaption data-t="cap">Graduates of the Shila Javid Academy</figcaption></figure>
+    <div>
+      <h2 data-t="aTitle">About Shila Javid</h2>
+      <p data-t="aText">Shila Javid, known as Dr. Eyebrow, created the Fashion Brows microblading style.</p>
+      <div class="ig">
+        <a href="https://instagram.com/shilajavid_micro" target="_blank" rel="noopener">@shilajavid_micro</a>
+        <a href="https://instagram.com/shilajavid_brows" target="_blank" rel="noopener">@shilajavid_brows</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-top:12px;max-width:820px}
+summary{cursor:pointer;font-weight:500;font-size:17px;min-height:58px;display:flex;align-items:center;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-inline-start:auto;font-size:24px;color:var(--rose)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mut)}
+</style>
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2 data-t="fTitle">Questions</h2>
+    <details><summary data-t="q1">How do I pay?</summary><p data-t="a1">Tap Buy on WhatsApp under any video and send the message.</p></details>
+    <details><summary data-t="q2">Can I buy more than one video?</summary><p data-t="a2">Yes.</p></details>
+    <details><summary data-t="q3">How do I receive the video?</summary><p data-t="a3">Once payment is confirmed, we send your private link on WhatsApp.</p></details>
+    <details><summary data-t="q4">I have a question before buying.</summary><p data-t="a4">Message us on WhatsApp any time.</p></details>
+  </div>
+</section>
+
+<style>
+footer{background:var(--char);color:#f3e6e3;text-align:center}
+footer img{width:110px;height:110px;border-radius:50%;margin:0 auto 22px}
+footer h2{margin-bottom:10px}
+footer p{opacity:.8;margin:0 0 26px}
+.num{display:block;margin-top:14px;opacity:.7;font-size:14px;direction:ltr}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <img src="logo.jpg" alt="Shila Javid Dr.eyebrow logo" loading="lazy">
+    <h2 data-t="ftTitle">Start your first lesson today</h2>
+    <p data-t="ftText">Message us on WhatsApp or follow Shila on Instagram.</p>
+    <a class="btn wa wa-link" href="#" target="_blank" rel="noopener" data-t="hChat">Chat on WhatsApp</a>
+    <span class="num" id="num"></span>
+    <p class="note" style="color:#f3e6e399;margin-top:26px">© <span id="yr"></span> <span data-t="brand">Shila Javid</span> · Dr.eyebrow</p>
+  </div>
+</footer>
+
+<script>
+{
+const WA='971500000000'; // sample: replace with Shila's WhatsApp number, digits only with country code
+const IMGS=['ba1','ba3','ba5','ba4','ba2','ba1'];
+const VIDEOS=[
+ {p:149,m:35,t:{en:'Brow mapping & face analysis',ar:'رسم خريطة الحاجب وتحليل الوجه',hi:'ब्रो मैपिंग और चेहरे का विश्लेषण'},d:{en:'Measure and design the right shape for every face.',ar:'قيسي وصمّمي الشكل المناسب لكل وجه.',hi:'हर चेहरे के लिए सही आकार नापें और डिज़ाइन करें।'}},
+ {p:249,m:50,t:{en:'The Fashion Brows stroke pattern',ar:'نمط الشعيرات في فاشن براوز',hi:'फ़ैशन ब्रोज़ स्ट्रोक पैटर्न'},d:{en:"Shila's signature hair-stroke layout, step by step.",ar:'توزيع الشعيرات الخاص بشيلا خطوة بخطوة.',hi:'शीला का खास हेयर-स्ट्रोक पैटर्न, कदम-दर-कदम।'}},
+ {p:129,m:30,t:{en:'Skin types & blade choice',ar:'أنواع البشرة واختيار الشفرة',hi:'त्वचा के प्रकार और ब्लेड का चुनाव'},d:{en:'Read the skin and choose the right tool and depth.',ar:'افهمي البشرة واختاري الأداة والعمق المناسبين.',hi:'त्वचा को समझें और सही औज़ार व गहराई चुनें।'}},
+ {p:129,m:28,t:{en:'Pigment & colour theory',ar:'الصبغات ونظرية الألوان',hi:'पिगमेंट और रंग सिद्धांत'},d:{en:'Pick shades that heal true and natural.',ar:'اختاري درجات تلتئم بلون طبيعي.',hi:'ऐसे शेड चुनें जो ठीक होने के बाद प्राकृतिक दिखें।'}},
+ {p:299,m:75,t:{en:'Full client session',ar:'جلسة كاملة مع عميلة',hi:'पूरा क्लाइंट सेशन'},d:{en:'Watch a real procedure from consultation to final result.',ar:'شاهدي إجراءً حقيقياً من الاستشارة حتى النتيجة النهائية.',hi:'परामर्श से अंतिम नतीजे तक असली प्रक्रिया देखें।'}},
+ {p:99,m:22,t:{en:'Healing, aftercare & touch-up',ar:'الالتئام والعناية والجلسة التكميلية',hi:'हीलिंग, आफ्टरकेयर और टच-अप'},d:{en:'What happens after the session and how to perfect it.',ar:'ما يحدث بعد الجلسة وكيف تكمّلين النتيجة.',hi:'सेशन के बाद क्या होता है और नतीजा कैसे निखारें।'}}
+];
+const T={
+en:{brand:'Shila Javid',nVideos:'Videos',nResults:'Results',nAbout:'About',nFaq:'FAQ',hTitle:'Learn Fashion Brows from the artist who created it',hSub:'Online microblading lessons by Shila Javid. Buy each video on its own, pay on WhatsApp, and learn at your own pace.',hCta:'See the videos',hChat:'Chat on WhatsApp',st1:'years of experience',st2:'workshops',st3:'students',vTitle:'Video lessons',vSub:'Pick only what you need. Each lesson is a separate purchase.',sample:'Prices, durations and WhatsApp number are samples. Replace them with the real ones.',buy:'Buy on WhatsApp',min:'min',cur:'AED',rTitle:'Real results',rSub:'Before, after and healed: work by Shila Javid.',sTitle:'How buying works',s1h:'Choose a video',s1p:'Browse the lessons and tap Buy on the one you want.',s2h:'Pay on WhatsApp',s2p:'WhatsApp opens with the video name already written. Send it and we reply with the payment details.',s3h:'Watch and learn',s3p:'After payment, you receive your private video link in the same chat.',cap:'Graduates of the Shila Javid Academy',aTitle:'About Shila Javid',aText:'Shila Javid, known as Dr. Eyebrow, is the creator of the Fashion Brows microblading style. Over 10 years she has run 130 workshops and trained more than 2,000 students at the Shila Javid Academy. Now her method is available as online video lessons you can watch from anywhere.',fTitle:'Questions',q1:'How do I pay?',a1:'Tap Buy on WhatsApp under any video and send the message. We reply with the payment options.',q2:'Can I buy more than one video?',a2:"Yes. Name every video you want in the same chat and you'll get one total.",q3:'How do I receive the video?',a3:'Once payment is confirmed, we send your private link on WhatsApp.',q4:'I have a question before buying.',a4:"Message us on WhatsApp any time. We're happy to help you pick the right lesson.",ftTitle:'Start your first lesson today',ftText:'Message us on WhatsApp or follow Shila on Instagram.',msg:"Hi Shila, I'd like to buy the video: {t} ({p})",hello:'Hi Shila, I have a question about your video lessons.'},
+ar:{brand:'شيلا جاويد',nVideos:'الفيديوهات',nResults:'النتائج',nAbout:'عن شيلا',nFaq:'الأسئلة',hTitle:'تعلّمي أسلوب فاشن براوز من مبتكرته',hSub:'دروس مايكروبليدينغ أونلاين مع شيلا جاويد. اشتري كل فيديو على حدة، وادفعي عبر واتساب، وتعلّمي بالسرعة التي تناسبك.',hCta:'شاهدي الفيديوهات',hChat:'تواصلي عبر واتساب',st1:'سنوات خبرة',st2:'ورشة عمل',st3:'متدرّبة',vTitle:'الدروس المصوّرة',vSub:'اختاري ما تحتاجينه فقط. كل درس يُشترى بشكل منفصل.',sample:'الأسعار والمدد ورقم واتساب هنا للتجربة. استبدليها بالبيانات الحقيقية.',buy:'اشتري عبر واتساب',min:'دقيقة',cur:'درهم',rTitle:'نتائج حقيقية',rSub:'قبل وبعد وبعد الالتئام: من أعمال شيلا جاويد.',sTitle:'كيف يتم الشراء',s1h:'اختاري الفيديو',s1p:'تصفّحي الدروس واضغطي «اشتري» على الفيديو الذي تريدينه.',s2h:'ادفعي عبر واتساب',s2p:'يُفتح واتساب واسم الفيديو مكتوب مسبقاً. أرسلي الرسالة وسنرد عليكِ بتفاصيل الدفع.',s3h:'شاهدي وتعلّمي',s3p:'بعد الدفع، يصلكِ رابط الفيديو الخاص في نفس المحادثة.',cap:'خرّيجات أكاديمية شيلا جاويد',aTitle:'عن شيلا جاويد',aText:'شيلا جاويد، المعروفة بـ Dr. Eyebrow، هي مبتكرة أسلوب فاشن براوز في المايكروبليدينغ. خلال أكثر من 10 سنوات قدّمت 130 ورشة عمل ودرّبت أكثر من 2000 متدرّبة في أكاديمية شيلا جاويد. والآن أصبحت طريقتها متاحة كدروس فيديو أونلاين تشاهدينها من أي مكان.',fTitle:'الأسئلة الشائعة',q1:'كيف أدفع؟',a1:'اضغطي «اشتري عبر واتساب» تحت أي فيديو وأرسلي الرسالة، وسنرد عليكِ بطرق الدفع المتاحة.',q2:'هل يمكنني شراء أكثر من فيديو؟',a2:'نعم. اذكري كل الفيديوهات التي تريدينها في نفس المحادثة وستحصلين على مبلغ إجمالي واحد.',q3:'كيف أستلم الفيديو؟',a3:'بمجرد تأكيد الدفع، نرسل لكِ الرابط الخاص عبر واتساب.',q4:'لدي سؤال قبل الشراء.',a4:'راسلينا عبر واتساب في أي وقت، ويسعدنا مساعدتكِ في اختيار الدرس المناسب.',ftTitle:'ابدئي درسكِ الأول اليوم',ftText:'راسلينا عبر واتساب أو تابعي شيلا على إنستغرام.',msg:'مرحباً شيلا، أريد شراء فيديو: {t} ({p})',hello:'مرحباً شيلا، لدي سؤال عن الدروس المصوّرة.'},
+hi:{brand:'शीला जावेद',nVideos:'वीडियो',nResults:'नतीजे',nAbout:'परिचय',nFaq:'सवाल-जवाब',hTitle:'फ़ैशन ब्रोज़ सीखें, उसकी रचनाकार से',hSub:'शीला जावेद के ऑनलाइन माइक्रोब्लेडिंग पाठ। हर वीडियो अलग से खरीदें, व्हाट्सऐप पर भुगतान करें और अपनी रफ़्तार से सीखें।',hCta:'वीडियो देखें',hChat:'व्हाट्सऐप पर बात करें',st1:'साल का अनुभव',st2:'वर्कशॉप',st3:'छात्र',vTitle:'वीडियो पाठ',vSub:'सिर्फ़ वही चुनें जिसकी ज़रूरत है। हर पाठ अलग से खरीदा जाता है।',sample:'कीमतें, अवधि और व्हाट्सऐप नंबर नमूने हैं। इन्हें असली जानकारी से बदलें।',buy:'व्हाट्सऐप पर खरीदें',min:'मिनट',cur:'AED',rTitle:'असली नतीजे',rSub:'पहले, बाद में और हील होने के बाद: शीला जावेद का काम।',sTitle:'खरीदना कैसे काम करता है',s1h:'वीडियो चुनें',s1p:'पाठ देखें और जो वीडियो चाहिए उस पर «खरीदें» दबाएँ।',s2h:'व्हाट्सऐप पर भुगतान करें',s2p:'व्हाट्सऐप वीडियो के नाम के साथ खुलेगा। संदेश भेजें, हम भुगतान की जानकारी भेजेंगे।',s3h:'देखें और सीखें',s3p:'भुगतान के बाद, उसी चैट में आपको निजी वीडियो लिंक मिलेगा।',cap:'शीला जावेद अकादमी के स्नातक',aTitle:'शीला जावेद के बारे में',aText:'शीला जावेद, जिन्हें Dr. Eyebrow के नाम से जाना जाता है, माइक्रोब्लेडिंग की फ़ैशन ब्रोज़ स्टाइल की रचनाकार हैं। 10 से ज़्यादा सालों में उन्होंने 130 वर्कशॉप किए हैं और शीला जावेद अकादमी में 2,000 से ज़्यादा छात्रों को प्रशिक्षित किया है। अब उनका तरीका ऑनलाइन वीडियो पाठों के रूप में उपलब्ध है, जिन्हें आप कहीं से भी देख सकते हैं।',fTitle:'सवाल-जवाब',q1:'मैं भुगतान कैसे करूँ?',a1:'किसी भी वीडियो के नीचे «व्हाट्सऐप पर खरीदें» दबाएँ और संदेश भेजें। हम भुगतान के विकल्प भेजेंगे।',q2:'क्या मैं एक से ज़्यादा वीडियो खरीद सकती हूँ?',a2:'हाँ। एक ही चैट में सभी वीडियो के नाम लिखें, आपको एक कुल राशि बताई जाएगी।',q3:'मुझे वीडियो कैसे मिलेगा?',a3:'भुगतान की पुष्टि होते ही हम व्हाट्सऐप पर आपका निजी लिंक भेजते हैं।',q4:'खरीदने से पहले मेरा एक सवाल है।',a4:'कभी भी व्हाट्सऐप पर संदेश भेजें। सही पाठ चुनने में आपकी मदद करके हमें खुशी होगी।',ftTitle:'आज ही अपना पहला पाठ शुरू करें',ftText:'हमें व्हाट्सऐप पर संदेश भेजें या इंस्टाग्राम पर शीला को फ़ॉलो करें।',msg:'नमस्ते शीला, मैं यह वीडियो खरीदना चाहती हूँ: {t} ({p})',hello:'नमस्ते शीला, आपके वीडियो पाठों के बारे में मेरा एक सवाल है।'}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=text=>'https://wa.me/'+WA+'?text='+encodeURIComponent(text);
+const price=(p,L)=>L==='ar'?p+' '+T.ar.cur:T[L].cur+' '+p;
+function render(L){
+  const t=T[L];
+  document.documentElement.lang=L;
+  document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(v)el.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  document.querySelectorAll('.wa-link').forEach(a=>a.href=wa(t.hello));
+  document.getElementById('grid').innerHTML=VIDEOS.map((v,i)=>{
+    const pr=price(v.p,L),href=wa(t.msg.replace('{t}',v.t[L]).replace('{p}',pr));
+    return `<article class="card"><div class="thumb"><img src="${IMGS[i%IMGS.length]}.jpg" alt="" loading="lazy"><span class="n">${i+1}</span><span class="play"></span><span class="dur">${v.m} ${esc(t.min)}</span></div><div class="cbody"><h3>${esc(v.t[L])}</h3><p>${esc(v.d[L])}</p><div class="buy"><span class="price">${esc(pr)}</span><a class="btn wa" href="${esc(href)}" target="_blank" rel="noopener">${esc(t.buy)}</a></div></div></article>`;
+  }).join('');
+  try{localStorage.setItem('sj-lang',L)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
+const gal=document.getElementById('gal');
+const step=d=>{const w=gal.firstElementChild.getBoundingClientRect().width+16;const rtl=document.documentElement.dir==='rtl';gal.scrollBy({left:(rtl?-d:d)*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+document.getElementById('num').textContent='+'+WA;
+document.getElementById('yr').textContent=new Date().getFullYear();
+let start='en';try{const s=localStorage.getItem('sj-lang');if(T[s])start=s}catch(e){}
+render(start);
+}
+</script>
+</body>
+</html>
