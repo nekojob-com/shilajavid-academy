@@ -129,6 +129,24 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
 .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
 .price{font-size:22px;font-weight:500;white-space:nowrap}
 .buy .btn{min-height:44px;padding:0 18px;font-size:15px}
+.open{all:unset;cursor:pointer;display:block}
+.open:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+.card .thumb .play{transition:transform .2s}.card:hover .thumb .play{transform:scale(1.08)}
+.more{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:15px;cursor:pointer;align-self:flex-start;min-height:32px}
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:#141212b3}
+.modal.on{display:flex}
+.sheet{background:var(--card);color:var(--ink);border-radius:24px;max-width:640px;width:100%;max-height:92vh;overflow:auto;position:relative;box-shadow:0 30px 80px #0008}
+.sheet .thumb{aspect-ratio:16/8}
+.sheet .x{position:absolute;inset-inline-end:12px;top:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fbf6f4;color:#242424;font-size:22px;cursor:pointer}
+.sbody{padding:24px;display:flex;flex-direction:column;gap:12px}
+.sbody h3{font-size:clamp(24px,3vw,30px);font-weight:500}
+.meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:15px}
+.sbody p{margin:0;color:var(--mut)}
+.sbody h4{margin:8px 0 0;font-size:17px;font-weight:500}
+.sbody ul{margin:0;padding-inline-start:0;list-style:none;display:grid;gap:8px}
+.sbody li{display:flex;gap:10px;align-items:flex-start}
+.sbody li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--rose)}
+.sbody .buy{border-top:1px solid var(--line);padding-top:16px}
 </style>
 <section class="band" id="videos">
   <div class="wrap">
@@ -138,6 +156,7 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
     <div class="grid" id="grid"></div>
   </div>
 </section>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
 
 <style>
 #results{background:var(--char);color:#f3e6e3}
@@ -261,6 +280,24 @@ en:{brand:'Shila Javid',nVideos:'Videos',nResults:'Results',nAbout:'About',nFaq:
 ar:{brand:'شيلا جاويد',nVideos:'الفيديوهات',nResults:'النتائج',nAbout:'عن شيلا',nFaq:'الأسئلة',hTitle:'تعلّمي أسلوب فاشن براوز من مبتكرته',hSub:'دروس مايكروبليدينغ أونلاين مع شيلا جاويد. اشتري كل فيديو على حدة، وادفعي عبر واتساب، وتعلّمي بالسرعة التي تناسبك.',hCta:'شاهدي الفيديوهات',hChat:'تواصلي عبر واتساب',st1:'سنوات خبرة',st2:'ورشة عمل',st3:'متدرّبة',vTitle:'الدروس المصوّرة',vSub:'اختاري ما تحتاجينه فقط. كل درس يُشترى بشكل منفصل.',sample:'عناوين الفيديوهات والأسعار والمدد هنا للتجربة. استبدليها بالبيانات الحقيقية.',buy:'اشتري عبر واتساب',min:'دقيقة',cur:'درهم',rTitle:'نتائج حقيقية',rSub:'قبل وبعد وبعد الالتئام: من أعمال شيلا جاويد.',sTitle:'كيف يتم الشراء',s1h:'اختاري الفيديو',s1p:'تصفّحي الدروس واضغطي «اشتري» على الفيديو الذي تريدينه.',s2h:'ادفعي عبر واتساب',s2p:'يُفتح واتساب واسم الفيديو مكتوب مسبقاً. أرسلي الرسالة وسنرد عليكِ بتفاصيل الدفع.',s3h:'شاهدي وتعلّمي',s3p:'بعد الدفع، يصلكِ رابط الفيديو الخاص في نفس المحادثة.',cap:'خرّيجات أكاديمية شيلا جاويد',aTitle:'عن شيلا جاويد',aText:'شيلا جاويد، المعروفة بـ Dr. Eyebrow، هي مبتكرة أسلوب فاشن براوز في المايكروبليدينغ. خلال أكثر من 10 سنوات قدّمت 130 ورشة عمل ودرّبت أكثر من 2000 متدرّبة في أكاديمية شيلا جاويد. والآن أصبحت طريقتها متاحة كدروس فيديو أونلاين تشاهدينها من أي مكان.',fTitle:'الأسئلة الشائعة',q1:'كيف أدفع؟',a1:'اضغطي «اشتري عبر واتساب» تحت أي فيديو وأرسلي الرسالة، وسنرد عليكِ بطرق الدفع المتاحة.',q2:'هل يمكنني شراء أكثر من فيديو؟',a2:'نعم. اذكري كل الفيديوهات التي تريدينها في نفس المحادثة وستحصلين على مبلغ إجمالي واحد.',q3:'كيف أستلم الفيديو؟',a3:'بمجرد تأكيد الدفع، نرسل لكِ الرابط الخاص عبر واتساب.',q4:'لدي سؤال قبل الشراء.',a4:'راسلينا عبر واتساب في أي وقت، ويسعدنا مساعدتكِ في اختيار الدرس المناسب.',ftTitle:'ابدئي درسكِ الأول اليوم',ftText:'راسلينا عبر واتساب أو تابعي شيلا على إنستغرام.',msg:'مرحباً شيلا، أريد شراء فيديو: {t} ({p})',hello:'مرحباً شيلا، لدي سؤال عن الدروس المصوّرة.'},
 hi:{brand:'शीला जावेद',nVideos:'वीडियो',nResults:'नतीजे',nAbout:'परिचय',nFaq:'सवाल-जवाब',hTitle:'फ़ैशन ब्रोज़ सीखें, उसकी रचनाकार से',hSub:'शीला जावेद के ऑनलाइन माइक्रोब्लेडिंग पाठ। हर वीडियो अलग से खरीदें, व्हाट्सऐप पर भुगतान करें और अपनी रफ़्तार से सीखें।',hCta:'वीडियो देखें',hChat:'व्हाट्सऐप पर बात करें',st1:'साल का अनुभव',st2:'वर्कशॉप',st3:'छात्र',vTitle:'वीडियो पाठ',vSub:'सिर्फ़ वही चुनें जिसकी ज़रूरत है। हर पाठ अलग से खरीदा जाता है।',sample:'वीडियो के शीर्षक, कीमतें और अवधि नमूने हैं। इन्हें असली जानकारी से बदलें।',buy:'व्हाट्सऐप पर खरीदें',min:'मिनट',cur:'AED',rTitle:'असली नतीजे',rSub:'पहले, बाद में और हील होने के बाद: शीला जावेद का काम।',sTitle:'खरीदना कैसे काम करता है',s1h:'वीडियो चुनें',s1p:'पाठ देखें और जो वीडियो चाहिए उस पर «खरीदें» दबाएँ।',s2h:'व्हाट्सऐप पर भुगतान करें',s2p:'व्हाट्सऐप वीडियो के नाम के साथ खुलेगा। संदेश भेजें, हम भुगतान की जानकारी भेजेंगे।',s3h:'देखें और सीखें',s3p:'भुगतान के बाद, उसी चैट में आपको निजी वीडियो लिंक मिलेगा।',cap:'शीला जावेद अकादमी के स्नातक',aTitle:'शीला जावेद के बारे में',aText:'शीला जावेद, जिन्हें Dr. Eyebrow के नाम से जाना जाता है, माइक्रोब्लेडिंग की फ़ैशन ब्रोज़ स्टाइल की रचनाकार हैं। 10 से ज़्यादा सालों में उन्होंने 130 वर्कशॉप किए हैं और शीला जावेद अकादमी में 2,000 से ज़्यादा छात्रों को प्रशिक्षित किया है। अब उनका तरीका ऑनलाइन वीडियो पाठों के रूप में उपलब्ध है, जिन्हें आप कहीं से भी देख सकते हैं।',fTitle:'सवाल-जवाब',q1:'मैं भुगतान कैसे करूँ?',a1:'किसी भी वीडियो के नीचे «व्हाट्सऐप पर खरीदें» दबाएँ और संदेश भेजें। हम भुगतान के विकल्प भेजेंगे।',q2:'क्या मैं एक से ज़्यादा वीडियो खरीद सकती हूँ?',a2:'हाँ। एक ही चैट में सभी वीडियो के नाम लिखें, आपको एक कुल राशि बताई जाएगी।',q3:'मुझे वीडियो कैसे मिलेगा?',a3:'भुगतान की पुष्टि होते ही हम व्हाट्सऐप पर आपका निजी लिंक भेजते हैं।',q4:'खरीदने से पहले मेरा एक सवाल है।',a4:'कभी भी व्हाट्सऐप पर संदेश भेजें। सही पाठ चुनने में आपकी मदद करके हमें खुशी होगी।',ftTitle:'आज ही अपना पहला पाठ शुरू करें',ftText:'हमें व्हाट्सऐप पर संदेश भेजें या इंस्टाग्राम पर शीला को फ़ॉलो करें।',msg:'नमस्ते शीला, मैं यह वीडियो खरीदना चाहती हूँ: {t} ({p})',hello:'नमस्ते शीला, आपके वीडियो पाठों के बारे में मेरा एक सवाल है।'}
 };
+const DETAILS=[
+ {l:{en:"Learn how Shila reads a face before any stroke: measuring the start, arch and tail, balancing both sides, and drawing a shape that suits the client's bone structure.",ar:"تعلّمي كيف تقرأ شيلا الوجه قبل أي خط: قياس بداية الحاجب والقوس والنهاية، وتحقيق التوازن بين الجانبين، ورسم شكل يناسب ملامح العميلة.",hi:"जानें कि शीला किसी भी स्ट्रोक से पहले चेहरे को कैसे पढ़ती हैं: शुरुआत, आर्च और टेल को नापना, दोनों तरफ़ संतुलन बनाना और क्लाइंट की बनावट के हिसाब से आकार बनाना।"},
+  k:{en:['Measuring points and tools','Matching the shape to the face','Fixing uneven brows with mapping'],ar:['نقاط القياس والأدوات','اختيار الشكل حسب الوجه','تصحيح عدم التماثل بالرسم'],hi:['नापने के पॉइंट और औज़ार','चेहरे के हिसाब से आकार','असमान भौंहों को मैपिंग से ठीक करना']}},
+ {l:{en:'The heart of Fashion Brows: how Shila places each hair stroke, the direction and rhythm of the strokes, and how to build a full, natural-looking brow.',ar:'قلب أسلوب فاشن براوز: كيف تضع شيلا كل شعيرة، واتجاه الخطوط وإيقاعها، وكيف تبنين حاجباً كثيفاً بمظهر طبيعي.',hi:'फ़ैशन ब्रोज़ का मूल: शीला हर हेयर स्ट्रोक कैसे बनाती हैं, स्ट्रोक की दिशा और लय, और भरी हुई, प्राकृतिक दिखने वाली भौंह कैसे बनाएँ।'},
+  k:{en:['Stroke direction and spacing','Building density without blur','Practice sheets to follow along'],ar:['اتجاه الشعيرات والمسافات بينها','بناء الكثافة دون تشويش','أوراق تدريب للمتابعة'],hi:['स्ट्रोक की दिशा और दूरी','धुंधलापन के बिना घनापन','साथ में अभ्यास के लिए शीट']}},
+ {l:{en:'Oily, dry, thin or mature skin all react differently. Learn to read the skin and choose the blade, pressure and depth that give clean, lasting strokes.',ar:'البشرة الدهنية والجافة والرقيقة والناضجة تتفاعل بشكل مختلف. تعلّمي قراءة البشرة واختيار الشفرة والضغط والعمق للحصول على خطوط نظيفة تدوم.',hi:'तैलीय, रूखी, पतली या परिपक्व त्वचा अलग-अलग प्रतिक्रिया देती है। त्वचा को समझना और ऐसा ब्लेड, दबाव और गहराई चुनना सीखें जिससे साफ़ और टिकाऊ स्ट्रोक बनें।'},
+  k:{en:['Recognising skin types','Choosing blades and needles','Controlling pressure and depth'],ar:['التعرّف على أنواع البشرة','اختيار الشفرات والإبر','التحكم في الضغط والعمق'],hi:['त्वचा के प्रकार पहचानना','ब्लेड और सुई चुनना','दबाव और गहराई पर नियंत्रण']}},
+ {l:{en:'Why some brows heal grey, red or blue, and how to avoid it. Shila explains skin undertones and how to choose and mix shades that heal true.',ar:'لماذا يتحول لون بعض الحواجب إلى الرمادي أو الأحمر أو الأزرق بعد الالتئام، وكيف تتجنبين ذلك. تشرح شيلا درجات البشرة الخفية وكيف تختارين الألوان وتمزجينها.',hi:'कुछ भौंहें ठीक होने के बाद ग्रे, लाल या नीली क्यों दिखती हैं और इससे कैसे बचें। शीला त्वचा के अंडरटोन और सही शेड चुनने व मिलाने का तरीका समझाती हैं।'},
+  k:{en:['Skin undertones','Choosing and mixing pigments','Avoiding colour shift after healing'],ar:['الدرجات الخفية للبشرة','اختيار الصبغات ومزجها','تجنّب تغيّر اللون بعد الالتئام'],hi:['त्वचा के अंडरटोन','पिगमेंट चुनना और मिलाना','हीलिंग के बाद रंग बदलने से बचना']}},
+ {l:{en:'Watch a complete real procedure with Shila, from the first conversation with the client to mapping, microblading and the final result, with her comments at every step.',ar:'شاهدي إجراءً حقيقياً كاملاً مع شيلا، من أول حديث مع العميلة إلى الرسم والمايكروبليدينغ والنتيجة النهائية، مع تعليقاتها في كل خطوة.',hi:'शीला के साथ एक पूरी असली प्रक्रिया देखें, क्लाइंट से पहली बातचीत से लेकर मैपिंग, माइक्रोब्लेडिंग और अंतिम नतीजे तक, हर कदम पर उनकी टिप्पणियों के साथ।'},
+  k:{en:['Consultation and consent','The full procedure, start to finish','Final check and client handover'],ar:['الاستشارة وموافقة العميلة','الإجراء كاملاً من البداية للنهاية','المراجعة النهائية وتسليم العميلة'],hi:['परामर्श और सहमति','पूरी प्रक्रिया, शुरू से अंत तक','अंतिम जाँच और क्लाइंट को सौंपना']}},
+ {l:{en:'What the brows go through in the weeks after the session, what to tell the client, and how to plan the touch-up for a perfect healed result.',ar:'ما الذي تمر به الحواجب في الأسابيع التي تلي الجلسة، وماذا تقولين للعميلة، وكيف تخططين للجلسة التكميلية للحصول على نتيجة مثالية.',hi:'सेशन के बाद के हफ़्तों में भौंहों के साथ क्या होता है, क्लाइंट को क्या बताएँ, और बेहतरीन नतीजे के लिए टच-अप की योजना कैसे बनाएँ।'},
+  k:{en:['The healing stages','Aftercare instructions for clients','When and how to do the touch-up'],ar:['مراحل الالتئام','تعليمات العناية للعميلة','متى وكيف تتم الجلسة التكميلية'],hi:['हीलिंग के चरण','क्लाइंट के लिए आफ्टरकेयर निर्देश','टच-अप कब और कैसे करें']}}
+];
+Object.assign(T.en,{more:'View details',learn:"What you'll learn",close:'Close',lesson:'Lesson',dnote:'Sample description. Replace it with the real one.'});
+Object.assign(T.ar,{more:'عرض التفاصيل',learn:'ما ستتعلّمينه',close:'إغلاق',lesson:'الدرس',dnote:'وصف تجريبي. استبدليه بالوصف الحقيقي.'});
+Object.assign(T.hi,{more:'विवरण देखें',learn:'आप क्या सीखेंगे',close:'बंद करें',lesson:'पाठ',dnote:'नमूना विवरण। इसे असली विवरण से बदलें।'});
+let LANG='en',OPEN=-1,lastFocus=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=text=>'https://wa.me/'+WA+'?text='+encodeURIComponent(text);
 const price=(p,L)=>L==='ar'?p+' '+T.ar.cur:T[L].cur+' '+p;
@@ -271,13 +308,42 @@ function render(L){
   document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(v)el.textContent=v});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
   document.querySelectorAll('.wa-link').forEach(a=>a.href=wa(t.hello));
+  const buyHref=(v,L)=>wa(T[L].msg.replace('{t}',v.t[L]).replace('{p}',price(v.p,L)));
+  const thumb=(i,v,t)=>`<div class="thumb"><img src="${IMGS[i%IMGS.length]}.jpg" alt="" loading="lazy"><span class="n">${i+1}</span><span class="play"></span><span class="dur">${v.m} ${esc(t.min)}</span></div>`;
+  window.__buy=buyHref;window.__thumb=thumb;
   document.getElementById('grid').innerHTML=VIDEOS.map((v,i)=>{
-    const pr=price(v.p,L),href=wa(t.msg.replace('{t}',v.t[L]).replace('{p}',pr));
-    return `<article class="card"><div class="thumb"><img src="${IMGS[i%IMGS.length]}.jpg" alt="" loading="lazy"><span class="n">${i+1}</span><span class="play"></span><span class="dur">${v.m} ${esc(t.min)}</span></div><div class="cbody"><h3>${esc(v.t[L])}</h3><p>${esc(v.d[L])}</p><div class="buy"><span class="price">${esc(pr)}</span><a class="btn wa" href="${esc(href)}" target="_blank" rel="noopener">${esc(t.buy)}</a></div></div></article>`;
+    const pr=price(v.p,L);
+    return `<article class="card"><button class="open" data-i="${i}" aria-label="${esc(t.more)}: ${esc(v.t[L])}">${thumb(i,v,t)}</button><div class="cbody"><h3>${esc(v.t[L])}</h3><p>${esc(v.d[L])}</p><button class="more" data-i="${i}">${esc(t.more)}</button><div class="buy"><span class="price">${esc(pr)}</span><a class="btn wa" href="${esc(buyHref(v,L))}" target="_blank" rel="noopener">${esc(t.buy)}</a></div></div></article>`;
   }).join('');
+  LANG=L;if(OPEN>=0)fill(OPEN);
   try{localStorage.setItem('sj-lang',L)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
+const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
+function fill(i){
+  const v=VIDEOS[i],d=DETAILS[i],t=T[LANG];
+  sheet.innerHTML=`<button class="x" id="mx" aria-label="${esc(t.close)}">✕</button>${window.__thumb(i,v,t)}<div class="sbody"><div class="meta"><span>${esc(t.lesson)} ${i+1}</span><span>${v.m} ${esc(t.min)}</span></div><h3 id="mTitle">${esc(v.t[LANG])}</h3><p>${esc(d.l[LANG])}</p><h4>${esc(t.learn)}</h4><ul>${d.k[LANG].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="note">${esc(t.dnote)}</p><div class="buy"><span class="price">${esc(price(v.p,LANG))}</span><a class="btn wa" href="${esc(window.__buy(v,LANG))}" target="_blank" rel="noopener">${esc(t.buy)}</a></div></div>`;
+  document.getElementById('mx').addEventListener('click',()=>closeM());
+}
+function openM(i,push){
+  if(!VIDEOS[i])return;
+  if(OPEN<0)lastFocus=document.activeElement;
+  OPEN=i;fill(i);modal.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;
+  document.getElementById('mx').focus();
+  if(push&&location.hash!=='#lesson-'+(i+1)){try{history.replaceState(null,'','#lesson-'+(i+1))}catch(e){location.hash='lesson-'+(i+1)}}
+}
+function closeM(){
+  if(OPEN<0)return;
+  OPEN=-1;modal.classList.remove('on');document.body.style.overflow='';
+  if(location.hash.startsWith('#lesson-')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openM(+b.dataset.i,true)});
+modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const fromHash=()=>{const m=location.hash.match(/^#lesson-(\d+)$/);if(m)openM(+m[1]-1,false);else closeM()};
+window.addEventListener('hashchange',fromHash);
+
 const gal=document.getElementById('gal');
 const step=d=>{const w=gal.firstElementChild.getBoundingClientRect().width+16;const rtl=document.documentElement.dir==='rtl';gal.scrollBy({left:(rtl?-d:d)*w,behavior:'smooth'})};
 document.getElementById('prev').addEventListener('click',()=>step(-1));
@@ -287,6 +353,7 @@ document.getElementById('num').textContent='+'+WA;
 document.getElementById('yr').textContent=new Date().getFullYear();
 let start='en';try{const s=localStorage.getItem('sj-lang');if(T[s])start=s}catch(e){}
 render(start);
+fromHash();
 }
 </script>
 </body>
