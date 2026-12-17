@@ -58,6 +58,7 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
     <div class="links">
       <a href="#videos" data-t="nVideos">Videos</a>
       <a href="#results" data-t="nResults">Results</a>
+      <a href="#workshops" data-t="nWork">Workshops</a>
       <a href="#about" data-t="nAbout">About</a>
       <a href="#faq" data-t="nFaq">FAQ</a>
     </div>
@@ -182,6 +183,55 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
   </div>
 </section>
 
+
+<style>
+#workshops .lead{margin-bottom:6px}
+.wrow{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wh{font-size:21px;font-weight:500;margin:34px 0 14px}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:180px;gap:12px}
+.mosaic button,.grads button{all:unset;cursor:zoom-in;border-radius:16px;overflow:hidden;position:relative;display:block}
+.mosaic button:focus-visible,.grads button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mosaic img,.grads img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.mosaic button:hover img,.grads button:hover img{transform:scale(1.04)}
+.mosaic .t{grid-row:span 2}.mosaic .w{grid-column:span 2}
+.grads{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.grads button{flex:0 0 min(86%,460px);aspect-ratio:3/2;scroll-snap-align:start}
+.grads span{position:absolute;inset-inline-start:12px;bottom:12px;background:#242424cc;color:#fff;font-size:13px;padding:3px 12px;border-radius:999px}
+@media(max-width:760px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}}
+.lb{position:fixed;inset:0;z-index:30;background:#0d0c0cf2;display:none;align-items:center;justify-content:center;padding:56px 12px 12px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.lb button{position:absolute;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fbf6f4;color:#242424;font-size:20px;cursor:pointer}
+.lb .lx{inset-inline-end:12px}.lb .lp{inset-inline-start:12px}.lb .ln{inset-inline-start:64px}
+</style>
+<section class="band" id="workshops">
+  <div class="wrap">
+    <div class="wrow">
+      <div><h2 data-t="wTitle">Workshops at Shila Javid Academy</h2>
+      <p class="lead" data-t="wSub">Shila has run 130 workshops and trained more than 2,000 students. A look inside the classroom.</p></div>
+      <a class="btn wa wa-ws" href="#" target="_blank" rel="noopener" data-t="wCta">Ask about the next workshop</a>
+    </div>
+    <h3 class="wh" data-t="wClass">In class</h3>
+    <div class="mosaic" id="mosaic">
+      <button class="t" data-src="w2.jpg"><img src="w2.jpg" alt="Shila Javid drawing brow mapping on an easel" loading="lazy"></button>
+      <button class="w" data-src="w8.jpg"><img src="w8.jpg" alt="Shila Javid explaining brow shapes on a screen" loading="lazy"></button>
+      <button class="t" data-src="w1.jpg"><img src="w1.jpg" alt="Shila Javid teaching from her desk" loading="lazy" style="object-position:60% 40%"></button>
+      <button data-src="w6.jpg"><img src="w6.jpg" alt="Microblading demonstration on a model" loading="lazy"></button>
+      <button data-src="w5.jpg"><img src="w5.jpg" alt="Shila Javid lecturing to students" loading="lazy"></button>
+      <button class="t" data-src="w3.jpg"><img src="w3.jpg" alt="Shila Javid showing tools to students" loading="lazy"></button>
+      <button class="t" data-src="w7.jpg"><img src="w7.jpg" alt="Shila Javid during a workshop session" loading="lazy" style="object-position:center 30%"></button>
+      <button class="w" data-src="w4.jpg"><img src="w4.jpg" alt="Shila Javid teaching online from a laptop" loading="lazy" style="object-position:center 35%"></button>
+    </div>
+    <h3 class="wh" data-t="wGrads">Graduates</h3>
+    <div class="grads" id="grads">
+      <button data-src="g3.jpg"><img src="g3.jpg" alt="Workshop 27 graduates" loading="lazy"><span data-t="cap27">Workshop 27</span></button>
+      <button data-src="g2.jpg"><img src="g2.jpg" alt="Graduates with certificates and awards" loading="lazy"></button>
+      <button data-src="g4.jpg"><img src="g4.jpg" alt="Graduates holding certificates" loading="lazy"></button>
+      <button data-src="g1.jpg"><img src="g1.jpg" alt="Shila Javid Academy graduates" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button class="lx" id="lbx" aria-label="Close">✕</button><button class="lp" id="lbp" aria-label="Previous">‹</button><button class="ln" id="lbn" aria-label="Next">›</button><img id="lbi" alt=""></div>
 <style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
 .step{background:var(--card);border-radius:22px;padding:26px;border:1px solid var(--line)}
@@ -296,6 +346,9 @@ const DETAILS=[
 Object.assign(T.en,{more:'View details',learn:"What you'll learn",close:'Close',lesson:'Lesson',dnote:'Sample description. Replace it with the real one.'});
 Object.assign(T.ar,{more:'عرض التفاصيل',learn:'ما ستتعلّمينه',close:'إغلاق',lesson:'الدرس',dnote:'وصف تجريبي. استبدليه بالوصف الحقيقي.'});
 Object.assign(T.hi,{more:'विवरण देखें',learn:'आप क्या सीखेंगे',close:'बंद करें',lesson:'पाठ',dnote:'नमूना विवरण। इसे असली विवरण से बदलें।'});
+Object.assign(T.en,{nWork:'Workshops',wTitle:'Workshops at Shila Javid Academy',wSub:'Shila has run 130 workshops and trained more than 2,000 students. A look inside the classroom.',wClass:'In class',wGrads:'Graduates',wCta:'Ask about the next workshop',cap27:'Workshop 27',wMsg:"Hi Shila, I'd like to know about your next workshop."});
+Object.assign(T.ar,{nWork:'الورش',wTitle:'ورش أكاديمية شيلا جاويد',wSub:'قدّمت شيلا 130 ورشة عمل ودرّبت أكثر من 2000 متدرّبة. نظرة من داخل الصف.',wClass:'داخل الصف',wGrads:'الخرّيجات',wCta:'اسألي عن الورشة القادمة',cap27:'الورشة 27',wMsg:'مرحباً شيلا، أريد معرفة تفاصيل الورشة القادمة.'});
+Object.assign(T.hi,{nWork:'वर्कशॉप',wTitle:'शीला जावेद अकादमी की वर्कशॉप',wSub:'शीला ने 130 वर्कशॉप किए हैं और 2,000 से ज़्यादा छात्रों को प्रशिक्षित किया है। कक्षा के अंदर की एक झलक।',wClass:'कक्षा में',wGrads:'स्नातक',wCta:'अगली वर्कशॉप के बारे में पूछें',cap27:'वर्कशॉप 27',wMsg:'नमस्ते शीला, मैं आपकी अगली वर्कशॉप के बारे में जानना चाहती हूँ।'});
 let LANG='en',OPEN=-1,lastFocus=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=text=>'https://wa.me/'+WA+'?text='+encodeURIComponent(text);
@@ -307,6 +360,7 @@ function render(L){
   document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(v)el.textContent=v});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
   document.querySelectorAll('.wa-link').forEach(a=>a.href=wa(t.hello));
+  document.querySelectorAll('.wa-ws').forEach(a=>a.href=wa(t.wMsg));
   const buyHref=(v,L)=>wa(T[L].msg.replace('{t}',v.t[L]).replace('{p}',price(v.p,L)));
   const thumb=(i,v,t)=>`<div class="thumb"><img src="${IMGS[i%IMGS.length]}.jpg" alt="" loading="lazy"><span class="n">${i+1}</span><span class="play"></span><span class="dur">${v.m} ${esc(t.min)}</span></div>`;
   window.__buy=buyHref;window.__thumb=thumb;
@@ -342,6 +396,17 @@ modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 const fromHash=()=>{const m=location.hash.match(/^#lesson-(\d+)$/);if(m)openM(+m[1]-1,false);else closeM()};
 window.addEventListener('hashchange',fromHash);
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+const pics=[...document.querySelectorAll('#mosaic [data-src],#grads [data-src]')];let PI=-1,lbFocus=null;
+const showPic=i=>{PI=(i+pics.length)%pics.length;const b=pics[PI];lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt};
+pics.forEach((b,i)=>b.addEventListener('click',()=>{lbFocus=b;showPic(i);lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus()}));
+const closeLb=()=>{if(PI<0)return;PI=-1;lb.classList.remove('on');document.body.style.overflow='';if(lbFocus)lbFocus.focus()};
+document.getElementById('lbx').addEventListener('click',closeLb);
+document.getElementById('lbp').addEventListener('click',()=>showPic(PI-1));
+document.getElementById('lbn').addEventListener('click',()=>showPic(PI+1));
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(PI<0)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')showPic(PI+1);if(e.key==='ArrowLeft')showPic(PI-1)});
+
 
 const gal=document.getElementById('gal');
 const step=d=>{const w=gal.firstElementChild.getBoundingClientRect().width+16;const rtl=document.documentElement.dir==='rtl';gal.scrollBy({left:(rtl?-d:d)*w,behavior:'smooth'})};
