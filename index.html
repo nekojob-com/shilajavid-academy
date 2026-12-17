@@ -188,7 +188,7 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
 #workshops .lead{margin-bottom:6px}
 .wrow{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .wh{font-size:21px;font-weight:500;margin:34px 0 14px}
-.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:180px;gap:12px}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:180px;grid-auto-flow:dense;gap:12px}
 .mosaic button,.grads button{all:unset;cursor:zoom-in;border-radius:16px;overflow:hidden;position:relative;display:block}
 .mosaic button:focus-visible,.grads button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .mosaic img,.grads img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -216,8 +216,8 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
       <button class="t" data-src="w2.jpg"><img src="w2.jpg" alt="Shila Javid drawing brow mapping on an easel" loading="lazy"></button>
       <button class="w" data-src="w8.jpg"><img src="w8.jpg" alt="Shila Javid explaining brow shapes on a screen" loading="lazy"></button>
       <button class="t" data-src="w1.jpg"><img src="w1.jpg" alt="Shila Javid teaching from her desk" loading="lazy" style="object-position:60% 40%"></button>
-      <button data-src="w6.jpg"><img src="w6.jpg" alt="Microblading demonstration on a model" loading="lazy"></button>
-      <button data-src="w5.jpg"><img src="w5.jpg" alt="Shila Javid lecturing to students" loading="lazy"></button>
+      <button class="w" data-src="w6.jpg"><img src="w6.jpg" alt="Microblading demonstration on a model" loading="lazy"></button>
+      <button class="w" data-src="w5.jpg"><img src="w5.jpg" alt="Shila Javid lecturing to students" loading="lazy"></button>
       <button class="t" data-src="w3.jpg"><img src="w3.jpg" alt="Shila Javid showing tools to students" loading="lazy"></button>
       <button class="t" data-src="w7.jpg"><img src="w7.jpg" alt="Shila Javid during a workshop session" loading="lazy" style="object-position:center 30%"></button>
       <button class="w" data-src="w4.jpg"><img src="w4.jpg" alt="Shila Javid teaching online from a laptop" loading="lazy" style="object-position:center 35%"></button>
