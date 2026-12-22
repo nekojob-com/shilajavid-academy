@@ -167,7 +167,7 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
     <div class="pack">
       <div>
         <h3 data-t="pkTitle">All videos, one price</h3>
-        <ul><li data-t="pk1"></li><li data-t="pk2"></li><li data-t="pk3"></li><li data-t="pk5"></li><li data-t="pk4"></li></ul>
+        <ul><li data-t="pk1"></li><li data-t="pk2"></li><li data-t="pk3"></li><li data-t="pk5"></li><li data-t="pk6"></li><li data-t="pk4"></li></ul>
       </div>
       <div class="pkbuy"><span class="pkp"></span><a class="btn wa buy-all" href="#" data-t="buy">Pay online</a></div>
     </div>
@@ -456,6 +456,9 @@ if(PAY_URL){
 Object.assign(T.en,{pk5:'AI page builder for your Instagram',aiSub:'Tell the AI about your studio, city, services and style. In under a minute it writes a full plan for your page. Included in the package.',tagCourse:'AI',tagService:'AI',s1t:'Bio and highlights',s1d:'A short bio that says what you do and how to book, with five highlight titles.',s2t:'Colours and nine posts',s2d:'Three brand colours and nine post ideas, each with a caption ready to copy.',s3t:'Reel ideas',s3d:'Three Reel ideas with an opening line and the shots to film.',s4t:'Hashtags in your language',s4d:'Twelve hashtags, and the whole plan in English, Arabic or Hindi.',phNote:'Example of a finished page',aiGo:'Build my page with AI'});
 Object.assign(T.ar,{pk5:'مصمّم صفحة إنستغرام بالذكاء الاصطناعي',aiSub:'أخبري الذكاء الاصطناعي عن الاستوديو والمدينة والخدمات والأسلوب، وخلال أقل من دقيقة يكتب خطة كاملة لصفحتكِ. ضمن الباقة.',tagCourse:'ذكاء اصطناعي',tagService:'ذكاء اصطناعي',s1t:'النبذة والهايلايت',s1d:'نبذة قصيرة توضّح عملكِ وطريقة الحجز، مع خمسة عناوين للهايلايت.',s2t:'الألوان وتسعة منشورات',s2d:'ثلاثة ألوان لعلامتكِ وتسع أفكار منشورات، لكل منها تعليق جاهز للنسخ.',s3t:'أفكار ريلز',s3d:'ثلاث أفكار ريلز مع جملة افتتاحية واللقطات المطلوبة.',s4t:'هاشتاغات بلغتكِ',s4d:'اثنا عشر هاشتاغاً، والخطة كاملة بالعربية أو الإنجليزية أو الهندية.',phNote:'مثال على صفحة جاهزة',aiGo:'ابني صفحتي بالذكاء الاصطناعي'});
 Object.assign(T.hi,{pk5:'इंस्टाग्राम के लिए AI पेज बिल्डर',aiSub:'AI को अपने स्टूडियो, शहर, सेवाओं और स्टाइल के बारे में बताएँ। एक मिनट से कम में वह आपके पेज का पूरा प्लान लिख देता है। पैकेज में शामिल।',tagCourse:'AI',tagService:'AI',s1t:'बायो और हाइलाइट',s1d:'छोटा बायो जो बताए कि आप क्या करती हैं और बुकिंग कैसे हो, साथ में पाँच हाइलाइट शीर्षक।',s2t:'रंग और नौ पोस्ट',s2d:'तीन ब्रांड रंग और नौ पोस्ट आइडिया, हर एक के साथ कॉपी करने लायक कैप्शन।',s3t:'रील आइडिया',s3d:'तीन रील आइडिया, शुरुआती लाइन और फ़िल्माने वाले शॉट के साथ।',s4t:'आपकी भाषा में हैशटैग',s4d:'बारह हैशटैग, और पूरा प्लान हिंदी, अंग्रेज़ी या अरबी में।',phNote:'तैयार पेज का उदाहरण',aiGo:'AI से मेरा पेज बनाएँ'});
+Object.assign(T.en,{pk6:'AI Reel editor: 3 Reels a month',s3t:'AI Reel editor',s3d:'Upload your clips and photos. The AI picks the best moments, adds text and makes a vertical Reel. Three a month.'});
+Object.assign(T.ar,{pk6:'محرّر ريلز بالذكاء الاصطناعي: 3 ريلز شهرياً',s3t:'محرّر الريلز بالذكاء الاصطناعي',s3d:'ارفعي مقاطعكِ وصوركِ، ويختار الذكاء الاصطناعي أفضل اللحظات ويضيف النصوص ويصنع ريلز عمودياً. ثلاث مرات شهرياً.'});
+Object.assign(T.hi,{pk6:'AI रील एडिटर: हर महीने 3 रील',s3t:'AI रील एडिटर',s3d:'अपनी क्लिप और फ़ोटो डालें। AI सबसे अच्छे पल चुनता है, टेक्स्ट जोड़ता है और वर्टिकल रील बनाता है। महीने में तीन बार।'});
 let LANG='en',OPEN=-1,lastFocus=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=text=>'https://wa.me/'+WA+'?text='+encodeURIComponent(text);
