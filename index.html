@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shila Javid video lessons</title>
-<meta name="claude:search" content="A trilingual (English, Arabic, Hindi) website for a brow artist academy: Fashion Brows microblading video lessons sold one by one through WhatsApp, lesson detail popups, before-and-after results, a workshop photo gallery, and services for building an artist Instagram page with AI, page design and Reels editing. Charcoal and dusty-rose beauty-academy look. Like an online course shop and studio site.">
+<meta name="claude:search" content="A trilingual (English, Arabic, Hindi) website for a brow artist academy: Fashion Brows microblading video lessons sold as one all-access package for AED 500, with weekly updates and an online certificate, lesson detail popups, before-and-after results, a workshop photo gallery, and services for building an artist Instagram page with AI, page design and Reels editing. Charcoal and dusty-rose beauty-academy look. Like an online course shop and studio site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&family=Hind:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -95,7 +95,7 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
   <div class="wrap hgrid">
     <div>
       <h1 data-t="hTitle">Learn Fashion Brows from the artist who created it</h1>
-      <p data-t="hSub">Online microblading lessons by Shila Javid. Buy each video on its own and pay on WhatsApp.</p>
+      <p data-t="hSub">Online microblading lessons by Shila Javid. One price for every video, with new lessons every week.</p>
       <div class="ctas">
         <a class="btn wa" href="#videos" data-t="hCta">See the videos</a>
         <a class="btn ghost wa-link" href="#" target="_blank" rel="noopener" data-t="hChat">Chat on WhatsApp</a>
@@ -134,6 +134,15 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
 .open:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
 .card .thumb .play{transition:transform .2s}.card:hover .thumb .play{transform:scale(1.08)}
 .more{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:15px;cursor:pointer;align-self:flex-start;min-height:32px}
+.pack{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px;background:var(--char);color:#f3e6e3;border-radius:24px;padding:clamp(22px,4vw,38px)}
+.pack h3{font-size:clamp(25px,3vw,32px);font-weight:300;margin-bottom:14px}
+.pack ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pack li{display:flex;gap:10px;color:#d7c6c3}
+.pack li::before{content:"";flex:none;width:8px;height:8px;margin-top:10px;border-radius:50%;background:var(--rose)}
+.pkbuy{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.pkp{font-size:clamp(40px,6vw,58px);font-weight:300;line-height:1;color:var(--rose);white-space:nowrap}
+.thumb .new{position:absolute;inset-inline-start:12px;top:12px;background:var(--rose);color:#241a19;padding:2px 12px;border-radius:999px;font-size:13px;z-index:2}
+.inc{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:#141212b3}
 .modal.on{display:flex}
 .sheet{background:var(--card);color:var(--ink);border-radius:24px;max-width:640px;width:100%;max-height:92vh;overflow:auto;position:relative;box-shadow:0 30px 80px #0008}
@@ -152,8 +161,15 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
 <section class="band" id="videos">
   <div class="wrap">
     <h2 data-t="vTitle">Video lessons</h2>
-    <p class="lead" data-t="vSub">Pick only what you need. Each lesson is a separate purchase.</p>
-    <p class="note" data-t="sample">Video titles, prices and durations are samples. Replace them with the real ones.</p>
+    <p class="lead" data-t="vSub">One price opens every lesson.</p>
+    <p class="note" data-t="sample">Lesson titles and durations are samples.</p>
+    <div class="pack">
+      <div>
+        <h3 data-t="pkTitle">All videos, one price</h3>
+        <ul><li data-t="pk1"></li><li data-t="pk2"></li><li data-t="pk3"></li><li data-t="pk4"></li></ul>
+      </div>
+      <div class="pkbuy"><span class="pkp"></span><a class="btn wa buy-all" href="#" data-t="buy">Buy on WhatsApp</a></div>
+    </div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -330,6 +346,23 @@ header{position:sticky;top:0;z-index:5;background:var(--char);color:#f3e6e3;padd
 </section>
 
 <style>
+.certw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.cert{background:#fbf6f4;color:#242424;border-radius:14px;padding:12px;box-shadow:0 20px 50px #0003}
+.cert>div{border:1px solid #c9a3a0;border-radius:8px;padding:26px 16px;text-align:center}
+.cert img{width:62px;height:62px;border-radius:50%;margin:0 auto 14px}
+.cert b{display:block;font-size:23px;font-weight:400}
+.cert i{display:block;font-style:normal;font-size:20px;color:#8a5f5b;border-bottom:1px solid #c9a3a0;width:70%;margin:18px auto 12px;padding-bottom:6px}
+.cert small{color:#6b5f5d;font-size:13px;display:block}
+@media(max-width:820px){.certw{grid-template-columns:1fr}}
+</style>
+<section class="band" id="certificate">
+  <div class="wrap certw">
+    <div><h2 data-t="cTitle">Your online certificate</h2><p class="lead" data-t="cSub"></p></div>
+    <div class="cert" aria-hidden="true"><div><img src="logo.jpg" alt=""><b data-t="cName">Certificate of completion</b><i data-t="cYou">Your name</i><small data-t="cFor"></small></div></div>
+  </div>
+</section>
+
+<style>
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-top:12px;max-width:820px}
 summary{cursor:pointer;font-weight:500;font-size:17px;min-height:58px;display:flex;align-items:center;gap:12px;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -370,13 +403,16 @@ footer p{opacity:.8;margin:0 0 26px}
 const WA='971562705005';
 const IMGS=['ba1','ba3','ba5','ba4','ba2','ba1'];
 const VIDEOS=[
- {p:149,m:35,t:{en:'Brow mapping & face analysis',ar:'رسم خريطة الحاجب وتحليل الوجه',hi:'ब्रो मैपिंग और चेहरे का विश्लेषण'},d:{en:'Measure and design the right shape for every face.',ar:'قيسي وصمّمي الشكل المناسب لكل وجه.',hi:'हर चेहरे के लिए सही आकार नापें और डिज़ाइन करें।'}},
- {p:249,m:50,t:{en:'The Fashion Brows stroke pattern',ar:'نمط الشعيرات في فاشن براوز',hi:'फ़ैशन ब्रोज़ स्ट्रोक पैटर्न'},d:{en:"Shila's signature hair-stroke layout, step by step.",ar:'توزيع الشعيرات الخاص بشيلا خطوة بخطوة.',hi:'शीला का खास हेयर-स्ट्रोक पैटर्न, कदम-दर-कदम।'}},
- {p:129,m:30,t:{en:'Skin types & blade choice',ar:'أنواع البشرة واختيار الشفرة',hi:'त्वचा के प्रकार और ब्लेड का चुनाव'},d:{en:'Read the skin and choose the right tool and depth.',ar:'افهمي البشرة واختاري الأداة والعمق المناسبين.',hi:'त्वचा को समझें और सही औज़ार व गहराई चुनें।'}},
- {p:129,m:28,t:{en:'Pigment & colour theory',ar:'الصبغات ونظرية الألوان',hi:'पिगमेंट और रंग सिद्धांत'},d:{en:'Pick shades that heal true and natural.',ar:'اختاري درجات تلتئم بلون طبيعي.',hi:'ऐसे शेड चुनें जो ठीक होने के बाद प्राकृतिक दिखें।'}},
- {p:299,m:75,t:{en:'Full client session',ar:'جلسة كاملة مع عميلة',hi:'पूरा क्लाइंट सेशन'},d:{en:'Watch a real procedure from consultation to final result.',ar:'شاهدي إجراءً حقيقياً من الاستشارة حتى النتيجة النهائية.',hi:'परामर्श से अंतिम नतीजे तक असली प्रक्रिया देखें।'}},
- {p:99,m:22,t:{en:'Healing, aftercare & touch-up',ar:'الالتئام والعناية والجلسة التكميلية',hi:'हीलिंग, आफ्टरकेयर और टच-अप'},d:{en:'What happens after the session and how to perfect it.',ar:'ما يحدث بعد الجلسة وكيف تكمّلين النتيجة.',hi:'सेशन के बाद क्या होता है और नतीजा कैसे निखारें।'}}
+ {m:35,t:{en:'Brow mapping & face analysis',ar:'رسم خريطة الحاجب وتحليل الوجه',hi:'ब्रो मैपिंग और चेहरे का विश्लेषण'},d:{en:'Measure and design the right shape for every face.',ar:'قيسي وصمّمي الشكل المناسب لكل وجه.',hi:'हर चेहरे के लिए सही आकार नापें और डिज़ाइन करें।'}},
+ {m:50,t:{en:'The Fashion Brows stroke pattern',ar:'نمط الشعيرات في فاشن براوز',hi:'फ़ैशन ब्रोज़ स्ट्रोक पैटर्न'},d:{en:"Shila's signature hair-stroke layout, step by step.",ar:'توزيع الشعيرات الخاص بشيلا خطوة بخطوة.',hi:'शीला का खास हेयर-स्ट्रोक पैटर्न, कदम-दर-कदम।'}},
+ {m:30,t:{en:'Skin types & blade choice',ar:'أنواع البشرة واختيار الشفرة',hi:'त्वचा के प्रकार और ब्लेड का चुनाव'},d:{en:'Read the skin and choose the right tool and depth.',ar:'افهمي البشرة واختاري الأداة والعمق المناسبين.',hi:'त्वचा को समझें और सही औज़ार व गहराई चुनें।'}},
+ {m:28,t:{en:'Pigment & colour theory',ar:'الصبغات ونظرية الألوان',hi:'पिगमेंट और रंग सिद्धांत'},d:{en:'Pick shades that heal true and natural.',ar:'اختاري درجات تلتئم بلون طبيعي.',hi:'ऐसे शेड चुनें जो ठीक होने के बाद प्राकृतिक दिखें।'}},
+ {m:75,t:{en:'Full client session',ar:'جلسة كاملة مع عميلة',hi:'पूरा क्लाइंट सेशन'},d:{en:'Watch a real procedure from consultation to final result.',ar:'شاهدي إجراءً حقيقياً من الاستشارة حتى النتيجة النهائية.',hi:'परामर्श से अंतिम नतीजे तक असली प्रक्रिया देखें।'}},
+ {m:22,t:{en:'Healing, aftercare & touch-up',ar:'الالتئام والعناية والجلسة التكميلية',hi:'हीलिंग, आफ्टरकेयर और टच-अप'},d:{en:'What happens after the session and how to perfect it.',ar:'ما يحدث بعد الجلسة وكيف تكمّلين النتيجة.',hi:'सेशन के बाद क्या होता है और नतीजा कैसे निखारें।'}}
+ ,{isNew:1,img:'w6',m:0,t:{en:'Working over an old tattoo, without removal',ar:'العمل فوق تاتو قديم من دون إزالته',hi:'पुराने टैटू पर काम, बिना रिमूवल के'},d:{en:'How to work over an old brow tattoo without removing it first.',ar:'كيف تعملين فوق تاتو حواجب قديم من دون إزالته أولاً.',hi:'पुराने आइब्रो टैटू को पहले हटाए बिना उस पर कैसे काम करें।'}}
 ];
+const PRICE=500;
+const PAY_URL=''; // set to 'members.html' once the payment server is live
 const T={
 en:{brand:'Shila Javid',nVideos:'Videos',nResults:'Results',nAbout:'About',nFaq:'FAQ',hTitle:'Learn Fashion Brows from the artist who created it',hSub:'Online microblading lessons by Shila Javid. Buy each video on its own, pay on WhatsApp, and learn at your own pace.',hCta:'See the videos',hChat:'Chat on WhatsApp',st1:'years of experience',st2:'workshops',st3:'students',vTitle:'Video lessons',vSub:'Pick only what you need. Each lesson is a separate purchase.',sample:'Video titles, prices and durations are samples. Replace them with the real ones.',buy:'Buy on WhatsApp',min:'min',cur:'AED',rTitle:'Real results',rSub:'Before, after and healed: work by Shila Javid.',sTitle:'How buying works',s1h:'Choose a video',s1p:'Browse the lessons and tap Buy on the one you want.',s2h:'Pay on WhatsApp',s2p:'WhatsApp opens with the video name already written. Send it and we reply with the payment details.',s3h:'Watch and learn',s3p:'After payment, you receive your private video link in the same chat.',cap:'Graduates of the Shila Javid Academy',aTitle:'About Shila Javid',aText:'Shila Javid, known as Dr. Eyebrow, is the creator of the Fashion Brows microblading style. Over 10 years she has run 130 workshops and trained more than 2,000 students at the Shila Javid Academy. Now her method is available as online video lessons you can watch from anywhere.',fTitle:'Questions',q1:'How do I pay?',a1:'Tap Buy on WhatsApp under any video and send the message. We reply with the payment options.',q2:'Can I buy more than one video?',a2:"Yes. Name every video you want in the same chat and you'll get one total.",q3:'How do I receive the video?',a3:'Once payment is confirmed, we send your private link on WhatsApp.',q4:'I have a question before buying.',a4:"Message us on WhatsApp any time. We're happy to help you pick the right lesson.",ftTitle:'Start your first lesson today',ftText:'Message us on WhatsApp or follow Shila on Instagram.',msg:"Hi Shila, I'd like to buy the video: {t} ({p})",hello:'Hi Shila, I have a question about your video lessons.'},
 ar:{brand:'شيلا جاويد',nVideos:'الفيديوهات',nResults:'النتائج',nAbout:'عن شيلا',nFaq:'الأسئلة',hTitle:'تعلّمي أسلوب فاشن براوز من مبتكرته',hSub:'دروس مايكروبليدينغ أونلاين مع شيلا جاويد. اشتري كل فيديو على حدة، وادفعي عبر واتساب، وتعلّمي بالسرعة التي تناسبك.',hCta:'شاهدي الفيديوهات',hChat:'تواصلي عبر واتساب',st1:'سنوات خبرة',st2:'ورشة عمل',st3:'متدرّبة',vTitle:'الدروس المصوّرة',vSub:'اختاري ما تحتاجينه فقط. كل درس يُشترى بشكل منفصل.',sample:'عناوين الفيديوهات والأسعار والمدد هنا للتجربة. استبدليها بالبيانات الحقيقية.',buy:'اشتري عبر واتساب',min:'دقيقة',cur:'درهم',rTitle:'نتائج حقيقية',rSub:'قبل وبعد وبعد الالتئام: من أعمال شيلا جاويد.',sTitle:'كيف يتم الشراء',s1h:'اختاري الفيديو',s1p:'تصفّحي الدروس واضغطي «اشتري» على الفيديو الذي تريدينه.',s2h:'ادفعي عبر واتساب',s2p:'يُفتح واتساب واسم الفيديو مكتوب مسبقاً. أرسلي الرسالة وسنرد عليكِ بتفاصيل الدفع.',s3h:'شاهدي وتعلّمي',s3p:'بعد الدفع، يصلكِ رابط الفيديو الخاص في نفس المحادثة.',cap:'خرّيجات أكاديمية شيلا جاويد',aTitle:'عن شيلا جاويد',aText:'شيلا جاويد، المعروفة بـ Dr. Eyebrow، هي مبتكرة أسلوب فاشن براوز في المايكروبليدينغ. خلال أكثر من 10 سنوات قدّمت 130 ورشة عمل ودرّبت أكثر من 2000 متدرّبة في أكاديمية شيلا جاويد. والآن أصبحت طريقتها متاحة كدروس فيديو أونلاين تشاهدينها من أي مكان.',fTitle:'الأسئلة الشائعة',q1:'كيف أدفع؟',a1:'اضغطي «اشتري عبر واتساب» تحت أي فيديو وأرسلي الرسالة، وسنرد عليكِ بطرق الدفع المتاحة.',q2:'هل يمكنني شراء أكثر من فيديو؟',a2:'نعم. اذكري كل الفيديوهات التي تريدينها في نفس المحادثة وستحصلين على مبلغ إجمالي واحد.',q3:'كيف أستلم الفيديو؟',a3:'بمجرد تأكيد الدفع، نرسل لكِ الرابط الخاص عبر واتساب.',q4:'لدي سؤال قبل الشراء.',a4:'راسلينا عبر واتساب في أي وقت، ويسعدنا مساعدتكِ في اختيار الدرس المناسب.',ftTitle:'ابدئي درسكِ الأول اليوم',ftText:'راسلينا عبر واتساب أو تابعي شيلا على إنستغرام.',msg:'مرحباً شيلا، أريد شراء فيديو: {t} ({p})',hello:'مرحباً شيلا، لدي سؤال عن الدروس المصوّرة.'},
@@ -394,7 +430,9 @@ const DETAILS=[
  {l:{en:'Watch a complete real procedure with Shila, from the first conversation with the client to mapping, microblading and the final result, with her comments at every step.',ar:'شاهدي إجراءً حقيقياً كاملاً مع شيلا، من أول حديث مع العميلة إلى الرسم والمايكروبليدينغ والنتيجة النهائية، مع تعليقاتها في كل خطوة.',hi:'शीला के साथ एक पूरी असली प्रक्रिया देखें, क्लाइंट से पहली बातचीत से लेकर मैपिंग, माइक्रोब्लेडिंग और अंतिम नतीजे तक, हर कदम पर उनकी टिप्पणियों के साथ।'},
   k:{en:['Consultation and consent','The full procedure, start to finish','Final check and client handover'],ar:['الاستشارة وموافقة العميلة','الإجراء كاملاً من البداية للنهاية','المراجعة النهائية وتسليم العميلة'],hi:['परामर्श और सहमति','पूरी प्रक्रिया, शुरू से अंत तक','अंतिम जाँच और क्लाइंट को सौंपना']}},
  {l:{en:'What the brows go through in the weeks after the session, what to tell the client, and how to plan the touch-up for a perfect healed result.',ar:'ما الذي تمر به الحواجب في الأسابيع التي تلي الجلسة، وماذا تقولين للعميلة، وكيف تخططين للجلسة التكميلية للحصول على نتيجة مثالية.',hi:'सेशन के बाद के हफ़्तों में भौंहों के साथ क्या होता है, क्लाइंट को क्या बताएँ, और बेहतरीन नतीजे के लिए टच-अप की योजना कैसे बनाएँ।'},
-  k:{en:['The healing stages','Aftercare instructions for clients','When and how to do the touch-up'],ar:['مراحل الالتئام','تعليمات العناية للعميلة','متى وكيف تتم الجلسة التكميلية'],hi:['हीलिंग के चरण','क्लाइंट के लिए आफ्टरकेयर निर्देश','टच-अप कब और कैसे करें']}}
+  k:{en:['The healing stages','Aftercare instructions for clients','When and how to do the touch-up'],ar:['مراحل الالتئام','تعليمات العناية للعميلة','متى وكيف تتم الجلسة التكميلية'],hi:['हीलिंग के चरण','क्लाइंट के लिए आफ्टरकेयर निर्देश','टच-अप कब और कैसे करें']}},
+ {l:{en:'Many clients arrive with an old, faded tattoo. Shila shows how she assesses it, corrects the colour and shape, and builds new brows over it without removing it first.',ar:'كثير من العميلات يأتين بتاتو قديم باهت. توضّح شيلا كيف تقيّمه، وتصحّح اللون والشكل، وتبني حواجب جديدة فوقه من دون إزالته أولاً.',hi:'कई क्लाइंट पुराने, फीके टैटू के साथ आते हैं। शीला दिखाती हैं कि वे उसे कैसे परखती हैं, रंग और आकार कैसे सुधारती हैं और उसे पहले हटाए बिना नई भौंहें कैसे बनाती हैं।'},
+  k:{en:['Assessing the old tattoo','Correcting old colour and shape','Knowing when a client is not suitable'],ar:['تقييم التاتو القديم','تصحيح اللون والشكل القديمين','معرفة متى تكون الحالة غير مناسبة'],hi:['पुराने टैटू को परखना','पुराने रंग और आकार को सुधारना','कब क्लाइंट उपयुक्त नहीं है, यह पहचानना']}}
 ];
 Object.assign(T.en,{more:'View details',learn:"What you'll learn",close:'Close',lesson:'Lesson',dnote:'Sample description. Replace it with the real one.'});
 Object.assign(T.ar,{more:'عرض التفاصيل',learn:'ما ستتعلّمينه',close:'إغلاق',lesson:'الدرس',dnote:'وصف تجريبي. استبدليه بالوصف الحقيقي.'});
@@ -405,6 +443,14 @@ Object.assign(T.hi,{nWork:'वर्कशॉप',wTitle:'शीला जाव
 Object.assign(T.en,{nAi:'AI & Instagram',aiTitle:'Build your page like a pro artist, with AI',aiSub:'Your work deserves a page that sells it. We teach you how to use AI to build a professional brow and tattoo artist page, or we build it for you.',s1t:'Learn: AI for your page',s1d:'A course on using AI tools to write your bio and captions, plan your content and create visuals that look professional.',s2t:'We design your whole page',s2d:'Done for you: profile, bio, highlight covers, grid layout and brand colours, all built around your work.',s3t:'Reels video editing',s3d:'Send us your raw clips. We edit them into clean, engaging Reels with subtitles, music and your branding.',s4t:'How to grow on Instagram',s4d:'A clear method for posts, stories, replying to clients and turning followers into bookings.',svcBtn:'Ask on WhatsApp',tagCourse:'Course',tagService:'Done for you',phRole:'Brow artist',phPosts:'posts',phFol:'followers',phBook:'bookings',phNote:'Example of a page we design',svcMsg:"Hi Shila, I'd like to know more about: {t}"});
 Object.assign(T.ar,{nAi:'الذكاء الاصطناعي وإنستغرام',aiTitle:'ابني صفحتكِ كفنانة محترفة بالذكاء الاصطناعي',aiSub:'عملكِ يستحق صفحة تبيعه. نعلّمكِ كيف تستخدمين الذكاء الاصطناعي لبناء صفحة احترافية لفنانة حواجب وتاتو، أو نبنيها نحن لكِ.',s1t:'تعلّمي: الذكاء الاصطناعي لصفحتكِ',s1d:'دورة لاستخدام أدوات الذكاء الاصطناعي في كتابة النبذة والتعليقات، وتخطيط المحتوى، وصنع صور تبدو احترافية.',s2t:'نصمّم صفحتكِ بالكامل',s2d:'ننفذها لكِ: الملف الشخصي، والنبذة، وأغلفة الهايلايت، وترتيب الشبكة، وألوان العلامة، كلها حول أعمالكِ.',s3t:'مونتاج فيديوهات الريلز',s3d:'أرسلي لنا المقاطع الخام، ونحوّلها إلى ريلز أنيقة وجذابة مع ترجمة وموسيقى وهوية علامتكِ.',s4t:'كيف تنمين على إنستغرام',s4d:'طريقة واضحة للمنشورات والستوري والرد على العميلات وتحويل المتابعات إلى حجوزات.',svcBtn:'اسألي عبر واتساب',tagCourse:'دورة',tagService:'ننفذها لكِ',phRole:'فنانة حواجب',phPosts:'منشور',phFol:'متابِعة',phBook:'حجز',phNote:'مثال على صفحة نصمّمها',svcMsg:'مرحباً شيلا، أريد معرفة المزيد عن: {t}'});
 Object.assign(T.hi,{nAi:'AI और इंस्टाग्राम',aiTitle:'AI की मदद से अपना पेज प्रो आर्टिस्ट की तरह बनाएँ',aiSub:'आपके काम को ऐसा पेज चाहिए जो उसे बेचे। हम सिखाते हैं कि AI से प्रोफ़ेशनल ब्रो और टैटू आर्टिस्ट पेज कैसे बनाएँ, या हम आपके लिए बना देते हैं।',s1t:'सीखें: अपने पेज के लिए AI',s1d:'AI टूल से बायो और कैप्शन लिखने, कंटेंट प्लान करने और प्रोफ़ेशनल दिखने वाले विज़ुअल बनाने का कोर्स।',s2t:'हम आपका पूरा पेज डिज़ाइन करते हैं',s2d:'आपके लिए तैयार: प्रोफ़ाइल, बायो, हाइलाइट कवर, ग्रिड लेआउट और ब्रांड रंग, सब आपके काम के इर्द-गिर्द।',s3t:'रील्स वीडियो एडिटिंग',s3d:'अपनी कच्ची क्लिप भेजें। हम उन्हें सबटाइटल, म्यूज़िक और आपकी ब्रांडिंग के साथ साफ़, आकर्षक रील्स में बदलते हैं।',s4t:'इंस्टाग्राम पर कैसे बढ़ें',s4d:'पोस्ट, स्टोरी, क्लाइंट को जवाब देने और फ़ॉलोअर्स को बुकिंग में बदलने का साफ़ तरीका।',svcBtn:'व्हाट्सऐप पर पूछें',tagCourse:'कोर्स',tagService:'हम करेंगे',phRole:'ब्रो आर्टिस्ट',phPosts:'पोस्ट',phFol:'फ़ॉलोअर्स',phBook:'बुकिंग',phNote:'हमारे डिज़ाइन किए पेज का उदाहरण',svcMsg:'नमस्ते शीला, मैं इसके बारे में और जानना चाहती हूँ: {t}'});
+Object.assign(T.en,{hSub:'Online microblading lessons by Shila Javid. One price opens every video, and new lessons and styles are added every week.',vSub:'One price opens every lesson. No need to buy them one by one.',sample:'Lesson titles and durations are samples.',pkTitle:'All videos, one price',pk1:'Every video lesson on this page',pk2:'New videos and new styles every week',pk3:'New lesson: working over an old tattoo without removal',pk4:'Online certificate at the end',inc:'Included in the package',isNew:'New',s1h:'Get the package',s1p:'One payment of AED 500 covers all the video lessons.',s2p:'WhatsApp opens with your order already written. Send it and we reply with the payment details.',s3p:'After payment you receive your private access in the same chat, then your certificate when you finish.',a1:'Tap Buy on WhatsApp and send the message. We reply with the payment options.',q2:'What do I get for AED 500?',a2:'All the video lessons, plus the new videos and styles we add every week, and an online certificate when you finish.',a3:'Once payment is confirmed, we send your private access on WhatsApp.',a4:"Message us on WhatsApp any time. We're happy to help.",msg:"Hi Shila, I'd like to buy the full video package ({p})",cTitle:'Your online certificate',cSub:'When you finish the lessons, you receive an online certificate of completion from Shila Javid Academy in your own name.',cName:'Certificate of completion',cYou:'Your name',cFor:'Fashion Brows online video course'});
+Object.assign(T.ar,{hSub:'دروس مايكروبليدينغ أونلاين مع شيلا جاويد. سعر واحد يفتح لكِ كل الفيديوهات، مع دروس وأساليب جديدة كل أسبوع.',vSub:'سعر واحد يفتح لكِ كل الدروس، من دون شراء كل درس على حدة.',sample:'عناوين الدروس ومددها هنا للتجربة.',pkTitle:'كل الفيديوهات بسعر واحد',pk1:'كل دروس الفيديو في هذه الصفحة',pk2:'فيديوهات وأساليب جديدة كل أسبوع',pk3:'درس جديد: العمل فوق تاتو قديم من دون إزالته',pk4:'شهادة أونلاين في النهاية',inc:'ضمن الباقة',isNew:'جديد',s1h:'اختاري الباقة',s1p:'دفعة واحدة بقيمة 500 درهم تشمل كل دروس الفيديو.',s2p:'يُفتح واتساب وطلبكِ مكتوب مسبقاً. أرسلي الرسالة وسنرد عليكِ بتفاصيل الدفع.',s3p:'بعد الدفع يصلكِ رابط الدخول الخاص في نفس المحادثة، ثم شهادتكِ عند إنهاء الدروس.',a1:'اضغطي «اشتري عبر واتساب» وأرسلي الرسالة، وسنرد عليكِ بطرق الدفع المتاحة.',q2:'ماذا أحصل مقابل 500 درهم؟',a2:'كل دروس الفيديو، والفيديوهات والأساليب الجديدة التي نضيفها كل أسبوع، وشهادة أونلاين عند إنهاء الدروس.',a3:'بمجرد تأكيد الدفع، نرسل لكِ رابط الدخول الخاص عبر واتساب.',a4:'راسلينا عبر واتساب في أي وقت، ويسعدنا مساعدتكِ.',msg:'مرحباً شيلا، أريد شراء باقة الفيديوهات الكاملة ({p})',cTitle:'شهادتكِ أونلاين',cSub:'عند إنهاء الدروس، تحصلين على شهادة إتمام أونلاين من أكاديمية شيلا جاويد باسمكِ.',cName:'شهادة إتمام',cYou:'اسمكِ',cFor:'دورة فاشن براوز المصوّرة أونلاين'});
+Object.assign(T.hi,{hSub:'शीला जावेद के ऑनलाइन माइक्रोब्लेडिंग पाठ। एक ही कीमत में सभी वीडियो, और हर हफ़्ते नए पाठ व नई स्टाइल।',vSub:'एक ही कीमत में सभी पाठ। अलग-अलग खरीदने की ज़रूरत नहीं।',sample:'पाठों के शीर्षक और अवधि नमूने हैं।',pkTitle:'सभी वीडियो, एक कीमत',pk1:'इस पेज के सभी वीडियो पाठ',pk2:'हर हफ़्ते नए वीडियो और नई स्टाइल',pk3:'नया पाठ: पुराने टैटू पर काम, बिना रिमूवल के',pk4:'अंत में ऑनलाइन सर्टिफ़िकेट',inc:'पैकेज में शामिल',isNew:'नया',s1h:'पैकेज लें',s1p:'AED 500 के एक भुगतान में सभी वीडियो पाठ शामिल हैं।',s2p:'व्हाट्सऐप आपके ऑर्डर के साथ खुलेगा। संदेश भेजें, हम भुगतान की जानकारी भेजेंगे।',s3p:'भुगतान के बाद उसी चैट में आपको निजी एक्सेस मिलेगा, और पाठ पूरे करने पर सर्टिफ़िकेट।',a1:'«व्हाट्सऐप पर खरीदें» दबाएँ और संदेश भेजें। हम भुगतान के विकल्प भेजेंगे।',q2:'AED 500 में मुझे क्या मिलता है?',a2:'सभी वीडियो पाठ, हर हफ़्ते जुड़ने वाले नए वीडियो और स्टाइल, और पाठ पूरे करने पर ऑनलाइन सर्टिफ़िकेट।',a3:'भुगतान की पुष्टि होते ही हम व्हाट्सऐप पर आपका निजी एक्सेस भेजते हैं।',a4:'कभी भी व्हाट्सऐप पर संदेश भेजें। हमें मदद करके खुशी होगी।',msg:'नमस्ते शीला, मैं पूरा वीडियो पैकेज खरीदना चाहती हूँ ({p})',cTitle:'आपका ऑनलाइन सर्टिफ़िकेट',cSub:'पाठ पूरे करने पर आपको शीला जावेद अकादमी से अपने नाम का ऑनलाइन कम्प्लीशन सर्टिफ़िकेट मिलता है।',cName:'कम्प्लीशन सर्टिफ़िकेट',cYou:'आपका नाम',cFor:'फ़ैशन ब्रोज़ ऑनलाइन वीडियो कोर्स'});
+if(PAY_URL){
+ Object.assign(T.en,{buy:'Pay online',s2h:'Pay online',s2p:'Pay securely by card through Ziina.',s3p:'Your lessons open right after payment, and your certificate when you finish.',a1:'Tap Pay online and pay by card through Ziina.',a3:'Your lessons open automatically right after payment.'});
+ Object.assign(T.ar,{buy:'ادفعي أونلاين',s2h:'ادفعي أونلاين',s2p:'ادفعي بالبطاقة بأمان عبر زينة.',s3p:'تُفتح دروسكِ مباشرة بعد الدفع، ثم شهادتكِ عند إنهائها.',a1:'اضغطي «ادفعي أونلاين» وادفعي بالبطاقة عبر زينة.',a3:'تُفتح الدروس تلقائياً بعد الدفع مباشرة.'});
+ Object.assign(T.hi,{buy:'ऑनलाइन भुगतान करें',s2h:'ऑनलाइन भुगतान करें',s2p:'Ziina के ज़रिए कार्ड से सुरक्षित भुगतान करें।',s3p:'भुगतान के तुरंत बाद पाठ खुल जाते हैं, और पूरे करने पर सर्टिफ़िकेट।',a1:'«ऑनलाइन भुगतान करें» दबाएँ और Ziina के ज़रिए कार्ड से भुगतान करें।',a3:'भुगतान के तुरंत बाद पाठ अपने आप खुल जाते हैं।'});
+}
 let LANG='en',OPEN=-1,lastFocus=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=text=>'https://wa.me/'+WA+'?text='+encodeURIComponent(text);
@@ -418,12 +464,13 @@ function render(L){
   document.querySelectorAll('.wa-link').forEach(a=>a.href=wa(t.hello));
   document.querySelectorAll('.wa-ws').forEach(a=>a.href=wa(t.wMsg));
   document.querySelectorAll('.wa-svc').forEach(a=>a.href=wa(t.svcMsg.replace('{t}',t[a.dataset.svc])));
-  const buyHref=(v,L)=>wa(T[L].msg.replace('{t}',v.t[L]).replace('{p}',price(v.p,L)));
-  const thumb=(i,v,t)=>`<div class="thumb"><img src="${IMGS[i%IMGS.length]}.jpg" alt="" loading="lazy"><span class="n">${i+1}</span><span class="play"></span><span class="dur">${v.m} ${esc(t.min)}</span></div>`;
+  const buyHref=L=>PAY_URL||wa(T[L].msg.replace('{p}',price(PRICE,L)));
+  document.querySelectorAll('.buy-all').forEach(a=>{a.href=buyHref(L);if(!PAY_URL){a.target='_blank';a.rel='noopener'}});
+  document.querySelector('.pkp').textContent=price(PRICE,L);
+  const thumb=(i,v,t)=>`<div class="thumb"><img src="${v.img||IMGS[i%IMGS.length]}.jpg" alt="" loading="lazy"><span class="n">${i+1}</span><span class="play"></span>${v.m?`<span class="dur">${v.m} ${esc(t.min)}</span>`:""}${v.isNew?`<span class="new">${esc(t.isNew)}</span>`:""}</div>`;
   window.__buy=buyHref;window.__thumb=thumb;
   document.getElementById('grid').innerHTML=VIDEOS.map((v,i)=>{
-    const pr=price(v.p,L);
-    return `<article class="card"><button class="open" data-i="${i}" aria-label="${esc(t.more)}: ${esc(v.t[L])}">${thumb(i,v,t)}</button><div class="cbody"><h3>${esc(v.t[L])}</h3><p>${esc(v.d[L])}</p><button class="more" data-i="${i}">${esc(t.more)}</button><div class="buy"><span class="price">${esc(pr)}</span><a class="btn wa" href="${esc(buyHref(v,L))}" target="_blank" rel="noopener">${esc(t.buy)}</a></div></div></article>`;
+    return `<article class="card"><button class="open" data-i="${i}" aria-label="${esc(t.more)}: ${esc(v.t[L])}">${thumb(i,v,t)}</button><div class="cbody"><h3>${esc(v.t[L])}</h3><p>${esc(v.d[L])}</p><button class="more" data-i="${i}">${esc(t.more)}</button><div class="inc">${esc(t.inc)}</div></div></article>`;
   }).join('');
   LANG=L;if(OPEN>=0)fill(OPEN);
   try{localStorage.setItem('sj-lang',L)}catch(e){}
@@ -432,7 +479,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
 function fill(i){
   const v=VIDEOS[i],d=DETAILS[i],t=T[LANG];
-  sheet.innerHTML=`<button class="x" id="mx" aria-label="${esc(t.close)}">✕</button>${window.__thumb(i,v,t)}<div class="sbody"><div class="meta"><span>${esc(t.lesson)} ${i+1}</span><span>${v.m} ${esc(t.min)}</span></div><h3 id="mTitle">${esc(v.t[LANG])}</h3><p>${esc(d.l[LANG])}</p><h4>${esc(t.learn)}</h4><ul>${d.k[LANG].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="note">${esc(t.dnote)}</p><div class="buy"><span class="price">${esc(price(v.p,LANG))}</span><a class="btn wa" href="${esc(window.__buy(v,LANG))}" target="_blank" rel="noopener">${esc(t.buy)}</a></div></div>`;
+  sheet.innerHTML=`<button class="x" id="mx" aria-label="${esc(t.close)}">✕</button>${window.__thumb(i,v,t)}<div class="sbody"><div class="meta"><span>${esc(t.lesson)} ${i+1}</span>${v.m?`<span>${v.m} ${esc(t.min)}</span>`:""}</div><h3 id="mTitle">${esc(v.t[LANG])}</h3><p>${esc(d.l[LANG])}</p><h4>${esc(t.learn)}</h4><ul>${d.k[LANG].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="note">${esc(t.dnote)}</p><div class="buy"><span class="price">${esc(price(PRICE,LANG))}</span><a class="btn wa" href="${esc(window.__buy(LANG))}" target="_blank" rel="noopener">${esc(t.buy)}</a></div></div>`;
   document.getElementById('mx').addEventListener('click',()=>closeM());
 }
 function openM(i,push){
