@@ -67,13 +67,8 @@ const wa=x=>'https://wa.me/'+WA+'?text='+encodeURIComponent(x);
 const price=(p,L)=>L==='ar'?p+' '+T.ar.cur+' / سنة':T[L].cur+' '+p+(L==='hi'?' / साल':' / year');
 const svg=(d,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const I={home:'<path d="M3 15c3-7 10-9 18-5-6-1-12 0-15 5"/><path d="M5 20h14"/>',lessons:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',page:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 12h16M12 12v9M9.300 7.500h5.400"/>',reels:'<rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M10.500 9.500v5l4-2.500z"/>',cert:'<circle cx="12" cy="9" r="6"/><path d="M8.500 14l-1.500 7 5-2.500 5 2.500-1.500-7"/>',ok:'<path d="M4 12.500l5 5L20 6.500"/>',play:'<path d="M7 4.500v15l12-7.500z" fill="currentColor"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',go:'<path d="M9 5l7 7-7 7"/>',back:'<path d="M15 5l-7 7 7 7"/>',link:'<path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>'};
-// The brow: curved hair strokes between a lower and an upper edge. Filled strokes show progress.
-function brow(p){const N=52,f=x=>x.toFixed(1);let s='';
- const arch=u=>104-58*Math.sin(Math.PI*Math.pow(u,.9)*.70),thick=u=>u<.6?27-3*u:25.2*Math.pow((1-u)/.4,.8)+1.5;
- for(let i=0;i<N;i++){const u=i/(N-1),x=16+u*284,lo=arch(u)+(u<.12?(.12-u)*24:0),t=thick(u),on=(i+1)/N<=p+.001?' class="on"':'',r=7+26*Math.pow(u,.7),j=(i*7%5-2)*.9;
-  const up=u<.1?1.02:.8;s+=`<path${on} d="M${f(x)} ${f(lo+j)}Q${f(x+r*.18)} ${f(lo-t*up*.62)} ${f(x+r)} ${f(arch(Math.min(1,u+r/284))-t*up+j*.4)}"/>`;
-  if(i%2&&u>.08&&u<.93)s+=`<path${on} d="M${f(x-2)} ${f(lo-t+j)}Q${f(x+r*.7)} ${f(lo-t*.92)} ${f(x+r*1.25)} ${f(arch(Math.min(1,u+r*1.25/284))-t*.42)}"/>`}
- return `<svg class="brow" viewBox="0 0 330 128" aria-hidden="true"><path class="g" d="M16 4V124M212 4V124M316 4V124"/>${s}</svg>`}
+// The brow is a real Fashion Brows pattern, taken from one of Shila's own results (ba4.jpg). --p is how much is filled.
+const brow=p=>`<div class="brow" style="--p:${Math.round(p*100)}%" aria-hidden="true"></div>`;
 
 I.join='<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6"/>';I.star='<path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900z"/><path d="M19 16.500v4M17 18.500h4"/>';I.brows=I.home;I.home='<path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/>';I.chat='<path d="M4 20l1.300-4A8 8 0 118.500 19z"/>';
 let L=T[get('sj-lang')]?get('sj-lang'):'en',view='home',lesson=-1;const member=!!get('sj-key');
