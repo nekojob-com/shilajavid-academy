@@ -10,7 +10,7 @@ async function api(p,b){const r=await fetch(API+p,{method:b?'POST':'GET',headers
 const run=f=>async e=>{e?.preventDefault?.();$('e').textContent='';try{await f(e)}catch(x){$('e').textContent={bad_key:'رمز درست نیست.',check_details:'عنوان انگلیسی و لینک https لازم است.'}[x.message]||'خطا. دوباره امتحان کنید.'}};
 async function load(){const d=await api('/admin');$('k').hidden=true;$('w').hidden=false;
 $('vs').innerHTML=d.videos.map(v=>`<div class="b"><b>${esc(v.title_en)}</b> ${v.required?'(اصلی)':'(هفتگی)'}<br><button data-r="${v.id}">حذف</button></div>`).join('')||'هنوز ویدئویی نیست.';
-$('os').innerHTML=d.orders.map(o=>`<div class="b">${esc(o.name)} <span dir="ltr">${esc(o.phone)}</span> ${o.test?'(آزمایشی)':''}<br>لینک خصوصی: <a href="${esc(o.link)}">باز کردن</a><br><button data-p="${esc(o.pi)}" data-b="${o.blocked?0:1}">${o.blocked?'باز کردن دسترسی':'بستن دسترسی'}</button></div>`).join('')||'هنوز خریداری نیست.';
+$('os').innerHTML=d.orders.map(o=>`<div class="b">${esc(o.name)} <span dir="ltr">${esc(o.phone)}</span> ${o.test?'(آزمایشی)':''}<br>دسترسی تا: <span dir="ltr">${esc(o.until)}</span><br>لینک خصوصی: <a href="${esc(o.link)}">باز کردن</a><br><button data-p="${esc(o.pi)}" data-b="${o.blocked?0:1}">${o.blocked?'باز کردن دسترسی':'بستن دسترسی'}</button></div>`).join('')||'هنوز خریداری نیست.';
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=run(async()=>{if(b.dataset.s){await api('/admin/video',{remove:+b.dataset.r});await load()}else{b.dataset.s=1;b.textContent='مطمئنید؟ دوباره بزنید'}}));
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=run(async()=>{await api('/admin/block',{pi:b.dataset.p,blocked:+b.dataset.b});await load()}))}
 $('k').onsubmit=run(async()=>{K=$('key').value;await load()});
