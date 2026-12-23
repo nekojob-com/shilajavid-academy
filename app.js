@@ -1,6 +1,6 @@
 const update=t=>new Date()>new Date(NEXT_UPDATE+'T23:59:59')?'':`<div class="upd">${svg(I.cal)}<div><h3>${t.upT.replace('{d}',new Intl.DateTimeFormat({en:'en-GB',ar:'ar-AE-u-nu-latn',hi:'hi-IN'}[L],{day:'numeric',month:'long',year:'numeric'}).format(new Date(NEXT_UPDATE)))}</h3><p>${t.upD}</p></div></div>`;
 function paint(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
- nav.hidden=!ME;if(ME)nav.innerHTML=[['home',t.tHome],['lessons',t.tLessons],['page',t.tPage],['reels',t.tReels],['cert',t.tCert]].map(([k,l])=>`<button data-t="${k}" ${k===tab?'aria-current="page"':''}>${svg(I[k])}${l}</button>`).join('');draw(t)}
+ const li=!!ME&&tab==='reels';document.body.classList.toggle('light',li);document.querySelector('meta[name=theme-color]').content=li?'#ffffff':'#242424';nav.hidden=!ME;if(ME)nav.innerHTML=[['home',t.tHome],['lessons',t.tLessons],['page',t.tPage],['reels',t.tReels],['cert',t.tCert]].map(([k,l])=>`<button data-t="${k}" ${k===tab?'aria-current="page"':''}>${svg(I[k])}${l}</button>`).join('');draw(t)}
 const show=f=>{draw=f;paint()};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(Reel.busy())return;L=b.dataset.l;st.set('sj-lang',L);paint()});
 nav.onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};

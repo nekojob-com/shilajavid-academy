@@ -1,20 +1,20 @@
 // One drawing of the certificate, used for the previews and for the file the student downloads.
 const Cert=(()=>{
 const img=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
-let art;const assets=()=>art??=Promise.all([img('logo.jpg'),img('brow.webp')]).catch(e=>{art=null;throw e});
+let art;const assets=()=>art??=Promise.all([img('logo.jpg'),img('brow2.webp')]).catch(e=>{art=null;throw e});
 const INK='#242424',ROSE='#c9a3a0',F='Jost,Tajawal,Hind,sans-serif';
 async function draw(c,{name,date,no},W=1600){
  const H=Math.round(W*210/297),d=v=>v*W;
  const[[logo,brow]]=await Promise.all([assets(),...['300','400','500'].map(w=>document.fonts.load(w+' 40px Jost','Aa')),document.fonts.load('400 40px Tajawal',name),document.fonts.load('400 40px Hind',name)].map((p,i)=>i?p.catch(()=>{}):p));
- c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle=INK;g.fillRect(0,0,W,H);
- // the Fashion Brows strokes, running off the right edge
- const bw=Math.round(d(.74)),bh=Math.round(bw*brow.height/brow.width),b=document.createElement('canvas');b.width=bw;b.height=bh;const q=b.getContext('2d');q.drawImage(brow,0,0,bw,bh);q.globalCompositeOperation='source-in';q.fillStyle=ROSE;q.fillRect(0,0,bw,bh);g.drawImage(b,d(.31),d(.04));
- g.drawImage(logo,30,30,logo.width-60,logo.height-60,d(.055),d(.05),d(.15),d(.15));
+ c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ // the stroke pattern traced from Shila's own workbook
+ const bw=Math.round(d(.62)),bh=Math.round(bw*brow.height/brow.width),b=document.createElement('canvas');b.width=bw;b.height=bh;const q=b.getContext('2d');q.drawImage(brow,0,0,bw,bh);q.globalCompositeOperation='source-in';q.fillStyle=INK;q.fillRect(0,0,bw,bh);g.drawImage(b,d(.32),d(.06));
+ g.save();g.beginPath();g.arc(d(.13),d(.13),d(.075),0,7);g.clip();g.drawImage(logo,40,40,logo.width-80,logo.height-80,d(.055),d(.055),d(.15),d(.15));g.restore();
  g.direction='ltr';g.textAlign='left';g.textBaseline='alphabetic';
  const say=(s,x,y,size,w,col)=>{g.font=`${w} ${d(size)}px ${F}`;g.fillStyle=col;g.fillText(s,d(x),d(y))};
- say('Certificate of completion',.06,.305,.034,400,ROSE);
- let s=.078;g.font=`400 ${d(s)}px ${F}`;const wide=g.measureText(name).width;if(wide>d(.88))s*=d(.88)/wide;say(name,.06,.4,s,400,'#fff');
- say('has completed the Fashion Brows online microblading course',.06,.455,.0245,400,'#e6d9d6');say('at Shila Javid Academy.',.06,.488,.0245,400,'#e6d9d6');
+ say('Certificate of completion',.06,.305,.034,400,'#9c625d');
+ let s=.078;g.font=`400 ${d(s)}px ${F}`;const wide=g.measureText(name).width;if(wide>d(.88))s*=d(.88)/wide;say(name,.06,.4,s,400,INK);
+ say('has completed the Fashion Brows online microblading course',.06,.455,.0245,400,'#4d4644');say('at Shila Javid Academy.',.06,.488,.0245,400,'#4d4644');
  const y=.545;g.fillStyle=ROSE;g.fillRect(0,d(y),W,H-d(y));
  [[.06,'Approved by','Shila Javid'],[.4,'Date',date],[.68,'Certificate number',no]].forEach(([x,a,v])=>{say(a,x,y+.055,.019,400,INK);say(v,x,y+.1,.03,500,INK)});return c}
 async function jpeg(data){const c=await draw(document.createElement('canvas'),data,2970);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));return{b,w:c.width,h:c.height}}
