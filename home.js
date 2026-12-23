@@ -78,7 +78,7 @@ let L=T[get('sj-lang')]?get('sj-lang'):'en',view='home',lesson=-1,aiTool='page';
 const pic=(v,i)=>(v.img||IMGS[i%IMGS.length])+'.jpg';
 const joinBtn=t=>`<a class="btn" href="${PAY_URL}">${member?t.open:t.join+', '+price(PRICE,L).split(' / ')[0]}</a>`;
 const PH=[['ba3','r'],['ba4','r'],['ba1','r'],['ba5','r'],['ba2','r']],CL=['w2','w8','w1','w5','w6','w3','w7','w4'],// graduates: photo and the workshop number on the cake, where it can be read
-GN={s3:40,s4:34,s1:32,s14:31,s9:30,s6:27,s7:26,s12:14,s5:13},GR=['s3','s4','s1','s14','s9','s6','s7','s12','s5','s10','s2','g2','s11','s8','s13','g7','g5','g6'];
+GN={s3:40,t13:39,t15:38,t18:35,s4:34,s1:32,s14:31,s9:30,t16:28,s6:27,s7:26,t20:22,t7:21,t4:16,s12:14,s5:13},GR=['s3','t13','t15','t18','s4','s1','s14','s9','t16','s6','s7','t20','t7','t4','s12','s5','t17','s10','t9','t10','t14','t19','s2','g2','s11','t11','s8','s13','t6','t12','g7','g6','t1','t3','t5'];
 
 const update=t=>new Date()>new Date(NEXT_UPDATE+'T23:59:59')?'':`<div class="upd">${svg(I.cal)}<div><h3>${t.upT.replace('{d}',new Intl.DateTimeFormat({en:'en-GB',ar:'ar-AE-u-nu-latn',hi:'hi-IN'}[L],{day:'numeric',month:'long',year:'numeric'}).format(new Date(NEXT_UPDATE)))}</h3><p>${t.upD}</p></div></div>`;
 // Before and after pairs: two crops of the same client, lined up on the eye. ra = before, rb = after.
