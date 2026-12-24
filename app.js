@@ -1,5 +1,7 @@
 const update=t=>new Date()>new Date(NEXT_UPDATE+'T23:59:59')?'':`<div class="upd">${svg(I.cal)}<div><h3>${t.upT.replace('{d}',new Intl.DateTimeFormat({en:'en-GB',ar:'ar-AE-u-nu-latn',hi:'hi-IN'}[L],{day:'numeric',month:'long',year:'numeric'}).format(new Date(NEXT_UPDATE)))}</h3><p>${t.upD}</p></div></div>`;
-function paint(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+// Only the lessons that have a video in the chosen language. If the list of languages could not be read, all are shown.
+let VLANG=null;const inLang=v=>!VLANG||!Player.own(v)||!!VLANG[v.url.slice((VIDEO+'/v/').length)]?.includes(L);
+function paint(){if(ME)ME.videos=(ME.all??=ME.videos).filter(inLang);const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  const li=!!ME&&tab==='reels';document.body.classList.toggle('light',li);document.querySelector('meta[name=theme-color]').content=li?'#ffffff':'#242424';nav.hidden=!ME;if(ME)nav.innerHTML=[['home',t.tHome],['lessons',t.tLessons],['page',t.tPage],['reels',t.tReels],['cert',t.tCert]].map(([k,l])=>`<button data-t="${k}" ${k===(tab==='work'?'home':tab)?'aria-current="page"':''}>${svg(I[k])}${l}</button>`).join('');Player.stop();draw(t)}
 const show=f=>{draw=f;paint()};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(Reel.busy())return;L=b.dataset.l;st.set('sj-lang',L);paint()});
@@ -78,7 +80,7 @@ function buy(note,rn){const early=rn==='early';if(!early)ME=null;show(t=>{m.inne
 async function activate(pi,tries=6){show(t=>{m.innerHTML=`<h1>${t.wait}</h1>`});
  try{for(;tries--;){const r=await api('/activate',{pi});if(r.key){KEY=r.key;st.set('sj-key',KEY);st.set('sj-pi',null);return load()}if(r.status==='failed'||r.status==='canceled')return buy('cancel');await new Promise(z=>setTimeout(z,2000))}}catch(e){if(e.message==='no_order')return buy()}
  show(t=>{m.innerHTML=`<h1>${t.pend}</h1><button class="btn" id="a">${t.again}</button><p><a href="https://wa.me/${WA}">WhatsApp</a></p>`;$('a').onclick=()=>activate(pi)})}
-async function load(){try{ME=await api('/me');ME.work??=[];ME.workLeft??=0;st.set('sj-key',KEY);if(!VIEW[tab])tab='home';history.replaceState({k:tab},'','members.html#k='+KEY+'&t='+tab);show(VIEW[tab])}catch(e){if(e.message==='expired')return buy('',1);if(e.message==='bad_link'){st.set('sj-key',null);KEY=null;return buy('bad_link')}if(!['err','server_error'].includes(e.message))console.error(e);show(t=>{m.innerHTML=`<p class="msg">${t.err}</p><button class="btn" id="a">${t.again}</button>`;$('a').onclick=load})}}
+async function load(){try{[ME,VLANG]=await Promise.all([api('/me'),fetch(VIDEO+'/langs').then(r=>r.ok?r.json():null).catch(()=>null)]);ME.work??=[];ME.workLeft??=0;st.set('sj-key',KEY);if(!VIEW[tab])tab='home';history.replaceState({k:tab},'','members.html#k='+KEY+'&t='+tab);show(VIEW[tab])}catch(e){if(e.message==='expired')return buy('',1);if(e.message==='bad_link'){st.set('sj-key',null);KEY=null;return buy('bad_link')}if(!['err','server_error'].includes(e.message))console.error(e);show(t=>{m.innerHTML=`<p class="msg">${t.err}</p><button class="btn" id="a">${t.again}</button>`;$('a').onclick=load})}}
 (async()=>{
  if(q.get('pi'))return activate(q.get('pi'));
  // The buyer may have paid and closed the tab before coming back: check quietly before offering to pay again.
