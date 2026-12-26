@@ -47,3 +47,17 @@ const LEARN={en:"What you'll learn",ar:'ما ستتعلّمينه',hi:'आप �
 const PDFT={en:'Download the lesson PDF',ar:'تحميل ملف الدرس PDF',hi:'पाठ की PDF डाउनलोड करें'};
 const cover=(v,l)=>LESSON_INFO[v.id]?`c${v.id}-${l}.webp`:'';
 const learn=(v,l,tick)=>{const x=LESSON_INFO[v.id]?.[l];return x?`<section class="learn"><p>${x.d}</p><h2>${LEARN[l]}</h2><ul>${x.l.map(s=>`<li>${tick}<span>${s}</span></li>`).join('')}</ul>${LESSON_INFO[v.id].pdf?`<a class="btn o" download href="${LESSON_INFO[v.id].pdf.replace('{l}',l)}">${PDFT[l]}</a>`:''}</section>`:''};
+// Titles and one-line descriptions for the public page and for languages without videos. Id 1 is the introduction, id n+1 is lesson n.
+const LESSON_T={
+1:{"en":["Introduction: Fashion Brows and Super Fashion","Meet the two styles Shila teaches."],"ar":["مقدمة: فاشن بروز وسوبر فاشن","تعرّفي على الأسلوبين اللذين تعلّمهما شيلا."],"hi":["परिचय: फ़ैशन ब्रोज़ और सुपर फ़ैशन","शीला की सिखाई दोनों स्टाइल से मिलें।"]},
+2:{"en":["Styles and tools","The brow styles, and the tool behind each one."],"ar":["الأساليب والأدوات","أساليب الحواجب والأداة المستخدمة لكل أسلوب."],"hi":["स्टाइल और औज़ार","भौंहों की स्टाइल और हर एक का औज़ार।"]},
+3:{"en":["When not to tattoo","Which clients should wait or not have a tattoo."],"ar":["موانع التاتو","من هنّ العميلات اللواتي عليهنّ الانتظار أو تجنّب التاتو."],"hi":["टैटू कब न करें","किन क्लाइंट को रुकना या टैटू नहीं कराना चाहिए।"]},
+4:{"en":["Care before and after","What to tell your client before and after the work."],"ar":["العناية قبل وبعد","ماذا تقولين لعميلتكِ قبل العمل وبعده."],"hi":["पहले और बाद की देखभाल","काम से पहले और बाद में क्लाइंट को क्या बताएँ।"]},
+5:{"en":["Skin analysis","Read the skin before you start."],"ar":["تحليل البشرة","اقرئي البشرة قبل أن تبدئي."],"hi":["त्वचा की पहचान","शुरू करने से पहले त्वचा को समझें।"]},
+6:{"en":["Choosing the right colour","Match the pigment to the hair and the skin."],"ar":["اختيار اللون المناسب","اختاري اللون حسب الشعر والبشرة."],"hi":["सही रंग चुनना","बालों और त्वचा के हिसाब से रंग चुनें।"]},
+7:{"en":["Client consultation","Agree on the shape before you take out the pen."],"ar":["استشارة العميلة","اتفقي على الشكل قبل أن تمسكي القلم."],"hi":["क्लाइंट से परामर्श","पेन उठाने से पहले आकार तय करें।"]},
+8:{"en":["Tools and materials","Everything you need on your table."],"ar":["أدوات التاتو","كل ما تحتاجينه على طاولتكِ."],"hi":["औज़ार और सामान","आपकी मेज़ पर ज़रूरी हर चीज़।"]},
+9:{"en":["Shila Javid’s secret","How she makes the colour last."],"ar":["سر شيلا جاويد","كيف تجعل اللون يدوم."],"hi":["शीला जावेद का राज़","वे रंग को कैसे टिकाती हैं।"]},
+10:{"en":["Designing the brow","Proportions, mistakes and the four stages."],"ar":["تصميم الحاجب","النسب والأخطاء والمراحل الأربع."],"hi":["भौंह का डिज़ाइन","अनुपात, गलतियाँ और चार चरण।"]},
+11:{"en":["Types of needles","U, Slope and Shading needles up close."],"ar":["أنواع الإبر","إبر U و«سلوب» والشايدينغ عن قرب."],"hi":["सुइयों के प्रकार","U, स्लोप और शेडिंग सुइयाँ पास से।"]},
+12:{"en":["Fashion Brows step by step","A complete brow, stroke by stroke."],"ar":["«فاشن بروز» خطوة بخطوة","حاجب كامل خطاً بخط."],"hi":["फ़ैशन ब्रोज़: कदम दर कदम","पूरी भौंह, स्ट्रोक दर स्ट्रोक।"]}};
