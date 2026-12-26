@@ -42,4 +42,4 @@ $('bx').onclick=run(async()=>{const d=await api('/admin/backup'),t=d.tables,req=
 last();
 $('k').onsubmit=run(async()=>{K=$('key').value;await load()});
 $('v').onsubmit=run(async e=>{const b=$('v').querySelector('button');b.disabled=true;try{const id=await upload($('vf').files[0],$('vl').value,$('vs1').files[0],undefined,x=>$('up').textContent=x);await api('/admin/video',{title_en:$('en').value,title_ar:$('ar').value,title_hi:$('hi').value,url:VIDEO+'/v/'+id,required:$('ty').value==='main',biz:$('ty').value==='biz'});$('v').reset();await load()}finally{b.disabled=false}});
-</script></body></html>
+</script><script src="batch.js?v=1"></script></body></html>
