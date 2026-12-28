@@ -2,12 +2,12 @@ const update=t=>new Date()>new Date(NEXT_UPDATE+'T23:59:59')?'':`<div class="upd
 // Only the lessons that have a video in the chosen language. If the list of languages could not be read, all are shown.
 let VLANG=null;const inLang=v=>!VLANG||!Player.own(v)||!!VLANG[v.url.slice((VIDEO+'/v/').length)]?.includes(L);
 function paint(){if(ME)ME.videos=(ME.all??=ME.videos).filter(inLang);const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
- const li=!!ME&&tab==='reels';document.body.classList.toggle('light',li);document.querySelector('meta[name=theme-color]').content=li?'#ffffff':'#242424';nav.hidden=!ME;if(ME)nav.innerHTML=[['home',t.tHome],['lessons',t.tLessons],['page',t.tPage],['reels',t.tReels],['cert',t.tCert]].map(([k,l])=>`<button data-t="${k}" ${k===(tab==='work'?'home':tab)?'aria-current="page"':''}>${svg(I[k])}${l}</button>`).join('');Player.stop();draw(t)}
+ const li=!!ME&&['reels','story'].includes(tab);document.body.classList.toggle('light',li);document.querySelector('meta[name=theme-color]').content=li?'#ffffff':'#242424';nav.hidden=!ME;if(ME)nav.innerHTML=[['home',t.tHome],['lessons',t.tLessons],['page',t.tPage],['reels',t.tReels],['cert',t.tCert]].map(([k,l])=>`<button data-t="${k}" ${k===(tab==='work'?'home':tab==='story'?'reels':tab)?'aria-current="page"':''}>${svg(I[k])}${l}</button>`).join('');Player.stop();draw(t)}
 const show=f=>{draw=f;paint()};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(Reel.busy())return;L=b.dataset.l;st.set('sj-lang',L);paint()});
 nav.onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};
 m.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go,b.dataset.id)});
-const VIEW={home,lessons,page,reels:()=>Reel.draw(),cert,work};I.brow=I.home;I.chat='<path d="M4 20l1.300-4A8 8 0 118.500 19z"/>';
+const VIEW={home,lessons,page,reels:()=>{Reel.draw();if(!Reel.busy())m.insertAdjacentHTML('afterbegin',Story.seg('reels'))},story:()=>Story.draw(),cert,work};I.brow=I.home;I.chat='<path d="M4 20l1.300-4A8 8 0 118.500 19z"/>';
 function go(k,id,quiet){if(Reel.busy()||!VIEW[k])return;tab=k;LESSON=id?+id:null;if(!quiet)history.pushState({k,id},'','members.html#k='+KEY+'&t='+k);show(VIEW[k]);scrollTo(0,0)}
 addEventListener('popstate',e=>{if(ME)go(e.state?.k||'home',e.state?.id,1)});
 
@@ -23,6 +23,7 @@ function home(t){const s=stats(),weekly=ME.videos.find(v=>!v.required&&!v.biz),l
  m.innerHTML=`<section class="stack"><h1>${t.hey} ${esc(first)}</h1>${brow(s.r.length?s.n/s.r.length:0)}
  ${s.r.length?`<div class="big"><b>${s.n} ${t.of} ${s.r.length}</b><span>${t.watched}</span></div>${s.next?`<button class="btn" data-go="lessons" data-id="${s.next.id}">${s.n?t.cont+': '+title(s.next):t.begin}</button>`:`<p>${t.allDone}</p>`}<p class="small">${t.browNote}</p>`:`<div><h2>${t.soon}</h2><p>${t.soonp}</p></div>`}</section>
  <button class="pic" data-go="reels"><img src="w6.jpg" alt=""><div><h2>${t.ve}</h2><p>${t.rs}</p><span class="pips">${ME.reelsLeft<=3?[0,1,2].map(i=>`<i class="${i<ME.reelsLeft?'y':''}"></i>`).join(''):''}<span>${ME.reelsLeft} ${t.rl}</span></span></div></button>
+ <button class="split" data-go="story"><span><h2>${Story.X[L].h}</h2><p>${Story.X[L].hs}</p><span class="small">${ME.storiesLeft} ${Story.X[L].left}</span></span><img class="stp" src="st-${L}-1.webp" alt=""></button>
  <button class="pic" data-go="work"><img src="practice.jpg" style="object-position:50% 0" alt=""><div><h2>${t.wkT}</h2><p>${t.wkS}</p>${wkNew()?`<b class="nw">${t.wkNew}</b>`:ME.work.some(w=>!w.reply)?`<span>${t.wkWait}</span>`:''}</div></button>
  <button class="split" data-go="page"><span><h2>${t.ai}</h2><p>${t.ps}</p></span><span class="mini" aria-hidden="true">${[0,1,2,3,4,5,6,7,8].map(i=>mc?`<i style="background:${mc[(i*2+(i/3|0))%mc.length]}"></i>`:`<img src="${['ba4','w2','ba1','w6','ba5','g3','ba3','w8','ba2'][i]}.jpg" alt="">`).join('')}</span></button>
  <div class="rows">${weekly?`<button class="row" data-go="lessons" data-id="${weekly.id}">${svg(I.lessons)}<span><h3>${title(weekly)}</h3><small>${t.newest}</small></span>${svg(I.go,'flip')}</button>`:''}
@@ -80,7 +81,7 @@ function buy(note,rn){const early=rn==='early';if(!early)ME=null;show(t=>{m.inne
 async function activate(pi,tries=6){show(t=>{m.innerHTML=`<h1>${t.wait}</h1>`});
  try{for(;tries--;){const r=await api('/activate',{pi});if(r.key){KEY=r.key;st.set('sj-key',KEY);st.set('sj-pi',null);return load()}if(r.status==='failed'||r.status==='canceled')return buy('cancel');await new Promise(z=>setTimeout(z,2000))}}catch(e){if(e.message==='no_order')return buy()}
  show(t=>{m.innerHTML=`<h1>${t.pend}</h1><button class="btn" id="a">${t.again}</button><p><a href="https://wa.me/${WA}">WhatsApp</a></p>`;$('a').onclick=()=>activate(pi)})}
-async function load(){try{[ME,VLANG]=await Promise.all([api('/me'),fetch(VIDEO+'/langs').then(r=>r.ok?r.json():null).catch(()=>null)]);ME.work??=[];ME.workLeft??=0;st.set('sj-key',KEY);if(!VIEW[tab])tab='home';history.replaceState({k:tab},'','members.html#k='+KEY+'&t='+tab);show(VIEW[tab])}catch(e){if(e.message==='expired')return buy('',1);if(e.message==='bad_link'){st.set('sj-key',null);KEY=null;return buy('bad_link')}if(!['err','server_error'].includes(e.message))console.error(e);show(t=>{m.innerHTML=`<p class="msg">${t.err}</p><button class="btn" id="a">${t.again}</button>`;$('a').onclick=load})}}
+async function load(){try{let sl;[ME,VLANG,sl]=await Promise.all([api('/me'),fetch(VIDEO+'/langs').then(r=>r.ok?r.json():null).catch(()=>null),api('/story').catch(()=>null)]);ME.storiesLeft=sl?.left??0;ME.work??=[];ME.workLeft??=0;st.set('sj-key',KEY);if(!VIEW[tab])tab='home';history.replaceState({k:tab},'','members.html#k='+KEY+'&t='+tab);show(VIEW[tab])}catch(e){if(e.message==='expired')return buy('',1);if(e.message==='bad_link'){st.set('sj-key',null);KEY=null;return buy('bad_link')}if(!['err','server_error'].includes(e.message))console.error(e);show(t=>{m.innerHTML=`<p class="msg">${t.err}</p><button class="btn" id="a">${t.again}</button>`;$('a').onclick=load})}}
 (async()=>{
  if(q.get('pi'))return activate(q.get('pi'));
  // The buyer may have paid and closed the tab before coming back: check quietly before offering to pay again.
