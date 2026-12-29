@@ -161,4 +161,5 @@ async function save(two){const blob=await picture(two),filename=two?'fashion-bro
  try{if(dl)return await dl.save({filename,data:blob});if(inClaude)return;
   const u=URL.createObjectURL(blob),a=Object.assign(document.createElement('a'),{href:u,download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3e4)}catch(e){console.warn(e)}}
 $('save').onclick=()=>save(false);$('save2').onclick=()=>save(true);
+if(get('sj-key'))document.querySelector('.top a').href='members.html'; // students go back to their dashboard
 paint();

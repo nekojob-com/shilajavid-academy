@@ -77,9 +77,9 @@ const tryCard=()=>`<a class="upd" style="text-decoration:none" href="try-brows.h
 const VIEWS={
 home:t=>`<section class="hero"><img src="teach1.jpg" alt="Shila Javid"><div><h1>${t.hTitle}</h1><p>${t.hSub}</p><div class="two"><a class="btn" href="${PAY_URL}">${member?t.tMine:t.tJoin}</a><button class="btn o" data-go="lessons">${t.look}</button></div></div></section>
  <div class="nums"><span><b><bdi dir="ltr">10+</bdi></b>${t.st1}</span><span><b><bdi dir="ltr">130</bdi></b>${t.st2}</span><span><b><bdi dir="ltr">2,000+</bdi></b>${t.st3}</span></div>
+ ${tryCard()}
  <section class="stack"><h2 class="xl">${t.inPack}</h2>${brow(1)}<div class="big"><b>${price(PRICE,L)}</b></div><div class="rows">${[['lessons',t.pk1,'lessons'],['play',t.pk2,'lessons'],['brows',t.pk3,'lesson-12'],['reels',t.pk6,'ai-reels'],['story',t.pk7s,'ai-story'],['page',t.pk5,'ai'],['chat',BIZ[L].row,'business'],['ok',t.pk8,'cert'],['chat',t.pk9,'faq'],['cert',t.pk4,'cert']].map(([i,x,g])=>`<button class="row" data-go="${g}">${svg(I[i])}<span><h3>${x}</h3></span>${svg(I.go,'flip')}</button>`).join('')}</div>${joinBtn(t)}<p class="small">${t.year}</p></section>
  <section class="stack"><h2 class="xl">${t.rTitle}</h2>${cmp(t,BA[0],0)}<p class="small">${t.drag}</p><button class="btn o" data-go="results">${t.all}</button></section>
- ${tryCard()}
  <button class="pic" data-go="ai"><img src="w6.jpg" alt="" loading="lazy"><div><h2>${t.aiTitle}</h2><p>${t.reelT}, ${t.storyT}, ${t.pageT}</p></div></button>
  <section class="stack" id="cert"><h2 class="xl">${t.cTitle}</h2><p>${t.cSub}</p><canvas class="certc" id="cc" role="img" aria-label="${t.cName}"></canvas></section>
  <section class="stack"><h2 class="xl">${t.aTitle}</h2><img class="wide" src="group2.jpg" alt="${t.cap}" loading="lazy"><p>${t.aText}</p><div class="chips"><a class="btn s o" dir="ltr" href="https://instagram.com/shilajavid_micro" target="_blank" rel="noopener">@shilajavid_micro</a><a class="btn s o" dir="ltr" href="https://instagram.com/shilajavid_brows" target="_blank" rel="noopener">@shilajavid_brows</a></div></section>

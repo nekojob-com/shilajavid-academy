@@ -22,6 +22,7 @@ const arr=x=>Array.isArray(x)?x:[],cols=p=>{const c=arr(p?.colors).map(c=>c.hex)
 function home(t){const s=stats(),weekly=ME.videos.find(v=>!v.required&&!v.biz),left=s.r.length-s.n,lp=ME.plans[0],mc=lp&&cols(lp.plan),first=ME.name.replace(/\(.*?\)/,'').trim().split(' ')[0];
  m.innerHTML=`<section class="stack"><h1>${t.hey} ${esc(first)}</h1>${brow(s.r.length?s.n/s.r.length:0)}
  ${s.r.length?`<div class="big"><b>${s.n} ${t.of} ${s.r.length}</b><span>${t.watched}</span></div>${s.next?`<button class="btn" data-go="lessons" data-id="${s.next.id}">${s.n?t.cont+': '+title(s.next):t.begin}</button>`:`<p>${t.allDone}</p>`}<p class="small">${t.browNote}</p>`:`<div><h2>${t.soon}</h2><p>${t.soonp}</p></div>`}</section>
+ ${tryCard()}
  <button class="pic" data-go="reels"><img src="w6.jpg" alt=""><div><h2>${t.ve}</h2><p>${t.rs}</p><span class="pips">${ME.reelsLeft<=3?[0,1,2].map(i=>`<i class="${i<ME.reelsLeft?'y':''}"></i>`).join(''):''}<span>${ME.reelsLeft} ${t.rl}</span></span></div></button>
  <button class="split" data-go="story"><span><h2>${Story.X[L].h}</h2><p>${Story.X[L].hs}</p><span class="small">${ME.storiesLeft} ${Story.X[L].left}</span></span><img class="stp" src="st-${L}-1.webp" alt=""></button>
  <button class="pic" data-go="work"><img src="practice.jpg" style="object-position:50% 0" alt=""><div><h2>${t.wkT}</h2><p>${t.wkS}</p>${wkNew()?`<b class="nw">${t.wkNew}</b>`:ME.work.some(w=>!w.reply)?`<span>${t.wkWait}</span>`:''}</div></button>
@@ -32,6 +33,10 @@ function home(t){const s=stats(),weekly=ME.videos.find(v=>!v.required&&!v.biz),l
  <a class="row" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t.link+location.origin+location.pathname+'#k='+KEY)}">${svg(I.link)}<span><h3>${t.sv}</h3><small>${t.keepS}</small></span>${svg(I.go,'flip')}</a>
  <div class="row">${svg(I.cal)}<span><h3>${t.account}</h3><small>${t.until} ${date(ME.until)}</small></span>${Date.parse(ME.until)-Date.now()<30*864e5?`<button class="btn s o" id="rn">${t.renew}</button>`:''}</div></div>`;
  if($('rn'))$('rn').onclick=()=>buy('','early')}
+
+// Card that opens the brow try-on page (try-brows.html)
+const TRY={en:['Try Fashion Brows on a photo','Show your client the style on her own face before you start.'],ar:['جرّبي فاشن بروز على صورة','اعرضي الموديل على وجه عميلتك قبل أن تبدئي العمل.'],hi:['फ़ोटो पर फ़ैशन ब्रोज़ आज़माएँ','काम शुरू करने से पहले क्लाइंट को उसके चेहरे पर स्टाइल दिखाएँ।']};
+const tryCard=()=>`<a class="upd" style="text-decoration:none" href="try-brows.html">${svg(I.brow)}<div><h3>${TRY[L][0]}</h3><p>${TRY[L][1]}</p></div>${svg(I.go,'flip')}</a>`;
 
 let LES='brow';
 function lessons(t){const v=ME.videos.find(x=>x.id===LESSON);if(v){LES=v.biz?'biz':'brow';return lesson(t,v)}const b=BIZ[L],z=ME.videos.filter(x=>x.biz);
