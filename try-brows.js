@@ -102,8 +102,12 @@ function clear(cv,q,B){
  const hc=mk(w,h),hg=ctx(hc),hd=hg.createImageData(w,h);
  for(let i=0;i<w*h;i++){const a=i*4,lf=fill[a]*.3+fill[a+1]*.59+fill[a+2]*.11,l=px[a]*.3+px[a+1]*.59+px[a+2]*.11;hd.data[a+3]=255*Math.max(0,Math.min(1,((lf-l)/lf-.02)/.05))}
  hg.putImageData(hd,0,0);const wide=mk(w,h),wg=ctx(wide);blurDraw(wg,hc,Math.max(1.2,wd*.012));const hair=wg.getImageData(0,0,w,h).data;
+ // Pores and freckles are borrowed from the skin just above the brow, so that the cleared part does not look smooth.
+ const up2=Math.round(th*2.1),tx0=Math.max(0,Math.min(cv.width-w,x0-Math.round(d[0]*up2+o[0]*wd*.38))),ty0=Math.max(0,y0-Math.round(d[1]*up2+o[1]*wd*.38)),tc=mk(w,h),tg=ctx(tc);tg.drawImage(cv,tx0,ty0,w,h,0,0,w,h);
+ const tb=mk(w,h);blurDraw(ctx(tb),tc,Math.max(2,wd*.022));const hi=tg.getImageData(0,0,w,h).data,lw=ctx(tb).getImageData(0,0,w,h).data,lim=9+grain*2;
+ const pore=(a,c)=>{const v=hi[a+c]-lw[a+c];return Math.abs(hi[a+1]-lw[a+1])>lim*1.5||Math.abs(lw[a+1]-mean[1])>38?0:Math.max(-lim,Math.min(lim,v))};
  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647-.5;let last=0;
- for(let i=0;i<w*h;i++){const a=i*4,k=Math.min(1,hair[a+3]/255*2.2)*area[a+3]/255*(1-stay[a+3]/255);last=last*.45+rnd()*grain*2;if(k>0)for(let c=0;c<3;c++)px[a+c]=px[a+c]*(1-k)+(fill[a+c]+last)*k}
+ for(let i=0;i<w*h;i++){const a=i*4,k=Math.min(1,hair[a+3]/255*2.2)*area[a+3]/255*(1-stay[a+3]/255);last=last*.45+rnd()*grain*.6;if(k>0)for(let c=0;c<3;c++)px[a+c]=px[a+c]*(1-k)+(fill[a+c]+last+pore(a,c))*k}
  g.putImageData(im,x0,y0);
  return{x0,y0,w,h,fill,mean:mean[0]*.3+mean[1]*.59+mean[2]*.11}}
 // Blur that also works in Safari, where canvas has no filter: down and up again.
@@ -118,9 +122,15 @@ async function render(){if(!face)return;const my=++job,src=await pics[style]();i
  const avg=(base.L.l+base.R.l)/2;
  for(const s of['L','R'])place(g,src,s,base[s],avg,W,H);
  const cb=$('cb');if(cb.width!==W||cb.height!==H||cb.dataset.id!==String(face.id)){cb.width=W;cb.height=H;ctx(cb).drawImage(before,0,0)}}
-function place(g,src,s,b,avg,W,H){const a=adj[s],[hx,hy,tx,ty]=STYLES[style],m=s==='L'?-1:1; // style files run head left, tail right
+// Makes the brow wider without lifting its arch: every column of the picture is stretched around its own middle, a little more upwards than down.
+const PAD=90,WIDE=1.34,mids=new WeakMap;
+function widen(src,k){const w=src.width,h=src.height;let mid=mids.get(src);
+ if(!mid){const d=ctx(src).getImageData(0,0,w,h).data,raw=[];for(let x=0;x<w;x++){let n=0,t=0;for(let y=0;y<h;y++){const a=d[(y*w+x)*4+3];n+=a;t+=a*y}raw.push(n>400?t/n:null)}
+  const first=raw.find(v=>v!==null);let last=first;const full=raw.map(v=>v===null?last:last=v);mid=full.map((_,x)=>{let n=0,t=0;for(let i=Math.max(0,x-28);i<=Math.min(w-1,x+28);i++){n++;t+=full[i]}return t/n});mids.set(src,mid)}
+ const c=mk(w,h+2*PAD),g=ctx(c);g.imageSmoothingQuality='high';for(let x=0;x<w;x++){const m=mid[x];g.drawImage(src,x,0,1,h,x,PAD+m-m*k-(k-1)*7,1,h*k)}return c}
+function place(g,src0,s,b,avg,W,H){const a=adj[s],src=widen(src0,WIDE*a.th/100),[hx,hy0,tx,ty0]=STYLES[style],hy=hy0+PAD,ty=ty0+PAD,m=s==='L'?-1:1; // style files run head left, tail right
  const u0=[(b.t[0]-b.h[0])/b.l,(b.t[1]-b.h[1])/b.l],rot=-a.rot*Math.PI/180*m,u=[u0[0]*Math.cos(rot)-u0[1]*Math.sin(rot),u0[0]*Math.sin(rot)+u0[1]*Math.cos(rot)],v=[-u[1]*m,u[0]*m]; // v points down the face
- const sl=len([tx-hx,ty-hy]),L1=b.l*1.1*a.len/100,kx=L1/sl,ky=(avg*.6+b.l*.4)*1.1/sl*a.th/100*1.02,ang=[(tx-hx)/sl,(ty-hy)/sl];
+ const sl=len([tx-hx,ty-hy]),L1=b.l*1.1*a.len/100,kx=L1/sl,ky=(avg*.6+b.l*.4)*1.1/sl*1.02,ang=[(tx-hx)/sl,(ty-hy)/sl];
  // Start a touch inside the found inner end and move by the sliders
  const o=[b.h[0]-u[0]*b.l*.02+u[0]*a.x/100*b.l*.5-v[0]*a.y/100*b.l*.5+v[0]*b.l*.0,b.h[1]-u[1]*b.l*.02+u[1]*a.x/100*b.l*.5-v[1]*a.y/100*b.l*.5];
  // file x,y -> along the brow (e) and across it (n)
@@ -134,8 +144,8 @@ function place(g,src,s,b,avg,W,H){const a=adj[s],[hx,hy,tx,ty]=STYLES[style],m=s
  const al=ctx(A).getImageData(0,0,w,h).data,im=g.getImageData(x0,y0,w,h),px=im.data,C=COLS[col],op=a.op/100*.94,li=face.light[s];
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(!al[i+3])continue;let k=1;
   if(li){const fx=x+x0-li.x0,fy=y+y0-li.y0;if(fx>=0&&fy>=0&&fx<li.w&&fy<li.h){const j=(fy*li.w+fx)*4;k=(li.fill[j]*.3+li.fill[j+1]*.59+li.fill[j+2]*.11)/170}else k=li.mean/170}
-  k=Math.max(.45,Math.min(1.15,k));const t=Math.min(1,(1-Math.pow(1-al[i+3]/255,1.35))*op);
-  for(let n=0;n<3;n++)px[i+n]=px[i+n]*(1-t)+(C[n]*k*.88+px[i+n]*.07)*t}
+  k=Math.max(.45,Math.min(1.15,k));const t=Math.min(1,(1-Math.pow(1-al[i+3]/255,1.5))*op);
+  for(let n=0;n<3;n++)px[i+n]=px[i+n]*(1-t)+(C[n]*k*(1.12-.5*Math.pow(al[i+3]/255,3))+px[i+n]*.06)*t}
  g.putImageData(im,x0,y0)}
 
 /* ---------- controls ---------- */
