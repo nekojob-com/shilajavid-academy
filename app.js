@@ -40,7 +40,7 @@ const tryCard=()=>`<a class="upd" style="text-decoration:none" href="try-brows.h
 
 let LES='brow';
 function lessons(t){const v=ME.videos.find(x=>x.id===LESSON);if(v){LES=v.biz?'biz':'brow';return lesson(t,v)}const b=BIZ[L],z=ME.videos.filter(x=>x.biz);
- const row=(x,i)=>{const d=ME.done.includes(x.id);return `<button class="row" data-go="lessons" data-id="${x.id}"><span class="th${cover(x,L)?' cv':''}" style="flex:none"><img src="${cover(x,L)||IMG[i%7]+'.jpg'}" alt="">${svg(d?I.ok:I.play)}</span><span><h3>${title(x)}</h3><small>${[LESSON_INFO[x.id]?.min,d?t.ok:x.required?'':date(x.added)].filter(Boolean).join(' · ')}</small></span></button>`};
+ const row=(x,i)=>{const d=ME.done.includes(x.id);return `<button class="row" data-go="lessons" data-id="${x.id}"><span class="th${cover(x,L)?' cv':''}" style="flex:none"><img src="${cover(x,L)||IMG[i%7]+'.jpg'}" alt="">${svg(d?I.ok:I.play)}</span><span><h3>${title(x)}</h3><small>${[minOf(x.id,L),d?t.ok:x.required?'':date(x.added)].filter(Boolean).join(' · ')}</small></span></button>`};
  const r=ME.videos.filter(x=>x.required),w=ME.videos.filter(x=>!x.required&&!x.biz);
  if(LES==='biz')m.innerHTML=`<h1>${b.h}</h1>${bizSeg(b,true)}<p>${b.s}</p><div class="rows">${z.length?z.map(row).join(''):bizSoon(b,svg(I.lock))}</div>`;else{
  m.innerHTML=`<h1>${t.tLessons}</h1>${bizSeg(b,false)}`+(r.length+w.length?`${r.length?`<section><h2 style="margin-bottom:12px">${t.main}</h2><div class="rows">${r.map(row).join('')}</div></section>`:''}${w.length?`<section><h2 style="margin-bottom:12px">${t.weekly}</h2><div class="rows">${w.map(row).join('')}</div></section>`:''}`

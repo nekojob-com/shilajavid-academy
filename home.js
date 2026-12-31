@@ -1,7 +1,7 @@
 // Public home page, same look as the student app.
 {
 // The real lessons come from lessons.js; the last one is announced but has no video yet.
-const VIDEOS=[...Object.keys(LESSON_T).map(id=>({id,min:LESSON_INFO[id].min,t:Object.fromEntries(['en','ar','hi'].map(l=>[l,LESSON_T[id][l][0]])),d:Object.fromEntries(['en','ar','hi'].map(l=>[l,LESSON_T[id][l][1]]))})),
+const VIDEOS=[...Object.keys(LESSON_T).map(id=>({id,get min(){return minOf(id,L)},t:Object.fromEntries(['en','ar','hi'].map(l=>[l,LESSON_T[id][l][0]])),d:Object.fromEntries(['en','ar','hi'].map(l=>[l,LESSON_T[id][l][1]]))})),
  {soon:1,img:'w6',t:{en:'Working over an old tattoo, without removal',ar:'العمل فوق تاتو قديم من دون إزالته',hi:'पुराने टैटू पर काम, बिना रिमूवल के'},d:{en:'How to work over an old brow tattoo without removing it first.',ar:'كيف تعملين فوق تاتو حواجب قديم من دون إزالته أولاً.',hi:'पुराने आइब्रो टैटू को पहले हटाए बिना उस पर कैसे काम करें।'}}];
 const PRICE=500;
 const PAY_URL='members.html';
@@ -14,7 +14,7 @@ const DETAILS=[...Object.keys(LESSON_T).map(id=>({l:Object.fromEntries(['en','ar
  {l:{en:'Many clients arrive with an old, faded tattoo. Shila shows how she assesses it, corrects the colour and shape, and builds new brows over it without removing it first.',ar:'كثير من العميلات يأتين بتاتو قديم باهت. توضّح شيلا كيف تقيّمه، وتصحّح اللون والشكل، وتبني حواجب جديدة فوقه من دون إزالته أولاً.',hi:'कई क्लाइंट पुराने, फीके टैटू के साथ आते हैं। शीला दिखाती हैं कि वे उसे कैसे परखती हैं, रंग और आकार कैसे सुधारती हैं और उसे पहले हटाए बिना नई भौंहें कैसे बनाती हैं।'},
   k:{en:['Assessing the old tattoo','Correcting old colour and shape','Knowing when a client is not suitable'],ar:['تقييم التاتو القديم','تصحيح اللون والشكل القديمين','معرفة متى تكون الحالة غير مناسبة'],hi:['पुराने टैटू को परखना','पुराने रंग और आकार को सुधारना','कब क्लाइंट उपयुक्त नहीं है, यह पहचानना']}}
 ];
-const VOICE={en:'The lessons are in Arabic for now, with Arabic subtitles. English and Hindi versions are being prepared.',ar:'الدروس باللغة العربية مع ترجمة مكتوبة بالعربية.',hi:'पाठ अभी अरबी में हैं, अरबी सबटाइटल के साथ। अंग्रेज़ी और हिंदी संस्करण तैयार हो रहे हैं।'},SOON={en:'Coming soon',ar:'قريباً',hi:'जल्द आ रहा है'};
+const VOICE={en:'The lessons are in English, with English subtitles. Lessons 8 and 9 are in Arabic for now; their English versions are being prepared.',ar:'الدروس باللغة العربية مع ترجمة مكتوبة بالعربية.',hi:'पाठ अरबी और अंग्रेज़ी में हैं, सबटाइटल के साथ। हिंदी संस्करण तैयार हो रहा है।'},SOON={en:'Coming soon',ar:'قريباً',hi:'जल्द आ रहा है'};
 const name=(t,v,i)=>(v.soon||!i?'':t.lesson+' '+i+': ')+esc(v.t[L]);
 Object.assign(T.en,{more:'View details',learn:"What you'll learn",close:'Close',lesson:'Lesson',dnote:'Sample description. Replace it with the real one.'});
 Object.assign(T.ar,{more:'عرض التفاصيل',learn:'ما ستتعلّمينه',close:'إغلاق',lesson:'الدرس',dnote:'وصف تجريبي. استبدليه بالوصف الحقيقي.'});

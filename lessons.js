@@ -61,3 +61,6 @@ const LESSON_T={
 10:{"en":["Designing the brow","Proportions, mistakes and the four stages."],"ar":["تصميم الحاجب","النسب والأخطاء والمراحل الأربع."],"hi":["भौंह का डिज़ाइन","अनुपात, गलतियाँ और चार चरण।"]},
 11:{"en":["Types of needles","U, Slope and Shading needles up close."],"ar":["أنواع الإبر","إبر U و«سلوب» والشايدينغ عن قرب."],"hi":["सुइयों के प्रकार","U, स्लोप और शेडिंग सुइयाँ पास से।"]},
 12:{"en":["Fashion Brows step by step","A complete brow, stroke by stroke."],"ar":["«فاشن بروز» خطوة بخطوة","حاجب كامل خطاً بخط."],"hi":["फ़ैशन ब्रोज़: कदम दर कदम","पूरी भौंह, स्ट्रोक दर स्ट्रोक।"]}};
+// Lengths of the English videos where they differ; other languages use min.
+const EN_MIN={1: '1:22', 2: '1:20', 3: '1:57', 4: '1:01', 5: '2:13', 6: '8:06', 7: '0:32', 8: '4:51', 11: '1:24', 12: '8:53'};
+const minOf=(id,l)=>(l==='en'&&EN_MIN[id])||LESSON_INFO[id]?.min;
